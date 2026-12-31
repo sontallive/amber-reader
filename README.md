@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://sontallive.github.io/amber-reader/"><img src="https://img.shields.io/badge/Website-安泊阅读官网-B87223" alt="安泊阅读官网" /></a>
   <a href="https://github.com/sontallive/amber-reader/releases"><img src="https://img.shields.io/github/v/release/sontallive/amber-reader?include_prereleases&label=Release&color=111111" alt="Latest Release" /></a>
   <a href="https://github.com/sontallive/amber-reader/issues"><img src="https://img.shields.io/github/issues/sontallive/amber-reader?label=Issues&color=444444" alt="GitHub Issues" /></a>
 </p>

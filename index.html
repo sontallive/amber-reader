@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安泊阅读（Amber Reader）— 心安一隅，静静读书</title>
+<meta name="description" content="专为越狱 Kindle 原生打造的 16 阶墨水屏阅读器。支持 TXT / EPUB / MOBI / AZW3 本地精排、全屏高清漫画、Legado 书源、Z-Library / OPDS 插件、五种画线笔触与划线引文待机屏保。">
+<meta property="og:title" content="安泊阅读（Amber Reader）— 专为 Kindle 打造的原生墨水屏阅读器">
+<meta property="og:description" content="心安一隅，静静读书。支持全格式本地图文漫画、Legado 书源、手机扫码管理与划线引文屏保。">
+<meta property="og:image" content="https://sontallive.github.io/amber-reader/assets/promo/01-brand-hero.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+  :root {
+    --paper: #F5F0E7;
+    --paper-soft: #FAF7F1;
+    --paper-deep: #EAE2D4;
+    --ink: #191816;
+    --ink-soft: #4E483F;
+    --ink-muted: #7A7266;
+    --amber: #B87223;
+    --amber-deep: #965A16;
+    --amber-soft: #DFA04E;
+    --amber-tint: rgba(184, 114, 35, 0.10);
+    --line: rgba(25, 24, 22, 0.10);
+    --line-strong: rgba(25, 24, 22, 0.18);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 8px 24px rgba(25, 21, 15, 0.05);
+    --shadow-md: 0 18px 46px rgba(25, 21, 15, 0.09);
+    --shadow-lg: 0 28px 72px rgba(25, 21, 15, 0.14);
+    --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --container: 1120px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background:
+      radial-gradient(1100px 760px at 82% 0%, rgba(217, 155, 78, 0.13), transparent 62%),
+      radial-gradient(880px 680px at 10% 14%, rgba(190, 146, 94, 0.09), transparent 58%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  [id] {
+    scroll-margin-top: 82px;
+  }
+
+  .nowrap {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Sticky Navbar ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(245, 240, 231, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav__inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #171614;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(23, 22, 20, 0.16);
+  }
+
+  .brand__name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+  }
+
+  .brand__en {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-top: 1px;
+  }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav__links a {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .nav__links a:hover {
+    background: rgba(25, 24, 22, 0.06);
+    color: var(--ink);
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn--primary {
+    background: var(--ink);
+    color: #F7F2E9;
+    box-shadow: 0 8px 20px rgba(25, 24, 22, 0.16);
+  }
+
+  .btn--primary:hover {
+    background: #2C2A26;
+    box-shadow: 0 12px 26px rgba(25, 24, 22, 0.22);
+  }
+
+  .btn--amber {
+    background: var(--amber);
+    color: #FFFBF4;
+    box-shadow: 0 8px 20px rgba(184, 114, 35, 0.24);
+  }
+
+  .btn--amber:hover {
+    background: var(--amber-deep);
+  }
+
+  .btn--ghost {
+    background: rgba(250, 247, 241, 0.85);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .btn--ghost:hover {
+    background: #FFFFFF;
+    border-color: rgba(25, 24, 22, 0.34);
+  }
+
+  .btn--sm {
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 64px 0 44px;
+    text-align: center;
+  }
+
+  .hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(250, 247, 241, 0.92);
+    border: 1px solid var(--line-strong);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(25, 21, 15, 0.04);
+  }
+
+  .hero__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 6.2vw, 66px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  .hero__title em {
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  .hero__lead {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .hero__meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+  }
+
+  .hero__meta span {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(25, 24, 22, 0.045);
+  }
+
+  /* ===== Interactive Gallery Showcase ===== */
+  .showcase {
+    padding: 16px 0 80px;
+  }
+
+  .showcase__stage {
+    position: relative;
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .showcase__viewport {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #EDE5D7;
+    aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+  }
+
+  .showcase__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.22s ease;
+  }
+
+  .showcase__zoom-hint {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(25, 24, 22, 0.72);
+    backdrop-filter: blur(8px);
+    color: #F5F0E7;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .showcase__tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .showcase__tab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    padding: 10px 8px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
+  }
+
+  .showcase__tab:hover {
+    border-color: var(--line-strong);
+    background: #FFFFFF;
+  }
+
+  .showcase__tab[aria-selected="true"] {
+    border-color: var(--ink);
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(25, 21, 15, 0.08);
+  }
+
+  .showcase__thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #E8E0D2;
+  }
+
+  .showcase__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .showcase__tab-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    padding: 0 2px;
+  }
+
+  .showcase__tab-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    margin-right: 4px;
+  }
+
+  /* ===== Sections Shared ===== */
+  .section {
+    padding: 76px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section__head {
+    max-width: 780px;
+    margin-bottom: 42px;
+  }
+
+  .section__head--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+
+  .section__title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 700;
+    line-height: 1.24;
+    color: var(--ink);
+    margin-bottom: 12px;
+    text-wrap: balance;
+  }
+
+  .section__desc {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  /* ===== Features 2x3 Grid ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 26px 24px 28px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--amber-tint);
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .card__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .card__text {
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .card__tags {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(25, 24, 22, 0.05);
+    color: var(--ink-soft);
+  }
+
+  /* ===== Download Center ===== */
+  .download-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    margin-bottom: 22px;
+  }
+
+  .download-banner__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .version-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #F7F2E9;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .download-banner__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  .download-banner__links a:hover {
+    text-decoration: underline;
+  }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .pkg {
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 26px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pkg--featured {
+    border-color: var(--ink);
+    border-width: 1.5px;
+    background: #FFFDF9;
+    box-shadow: var(--shadow-md);
+  }
+
+  .pkg__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pkg__badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--amber-tint);
+    color: var(--amber-deep);
+  }
+
+  .pkg--featured .pkg__badge {
+    background: var(--ink);
+    color: #F7F2E9;
+  }
+
+  .pkg__size {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .pkg__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pkg__file {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    background: rgba(25, 24, 22, 0.045);
+    padding: 6px 10px;
+    border-radius: 8px;
+    word-break: break-all;
+  }
+
+  .pkg__desc {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+
+  .pkg__btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .prereq-note {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    background: rgba(184, 114, 35, 0.08);
+    border: 1px solid rgba(184, 114, 35, 0.24);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .prereq-note strong {
+    color: var(--ink);
+  }
+
+  /* ===== Installation Steps ===== */
+  .install-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step {
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+  }
+
+  .step__num {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #F7F2E9;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .step__body {
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .step__body code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: rgba(25, 24, 22, 0.06);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--ink);
+    word-break: break-all;
+  }
+
+  .tree-card {
+    background: #1A1917;
+    color: #EBE4D8;
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .tree-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-soft);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 248, 236, 0.12);
+  }
+
+  .tree-card pre {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-x: auto;
+    color: #ECE5D8;
+  }
+
+  .tree-card .muted {
+    color: #968E82;
+  }
+
+  .tree-card .hi {
+    color: #E7AE62;
+    font-weight: 600;
+  }
+
+  .warn-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--amber);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .warn-box strong {
+    color: var(--ink);
+  }
+
+  /* ===== Directory Quick Table ===== */
+  .dir-table-wrap {
+    margin-top: 28px;
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  .dir-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .dir-table th, .dir-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .dir-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .dir-table th {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    background: rgba(25, 24, 22, 0.03);
+  }
+
+  .dir-table code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+    background: rgba(25, 24, 22, 0.055);
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  /* ===== FAQ Accordion ===== */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    background: var(--paper-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 58px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--amber);
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+
+  .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-item__body {
+    padding: 0 22px 20px;
+    font-size: 14.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  .faq-item__body code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: rgba(25, 24, 22, 0.06);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--ink);
+  }
+
+  .faq-item__body a {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    border-top: 1px solid var(--line-strong);
+    background: rgba(234, 226, 212, 0.45);
+    padding: 52px 0 60px;
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .footer__links a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .footer__legal {
+    padding-top: 24px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* ===== Lightbox ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(16, 15, 13, 0.92);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .lightbox.is-open {
+    display: flex;
+  }
+
+  .lightbox__inner {
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lightbox__img {
+    max-height: 82vh;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 960px;
+    color: #EBE4D8;
+    font-size: 14px;
+    gap: 12px;
+  }
+
+  .lightbox__btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .lightbox__btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F5F0E7;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lightbox__btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  /* ===== Responsive Breakpoints (R-005) ===== */
+  @media (max-width: 980px) {
+    .features-grid,
+    .pkg-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .install-layout {
+      grid-template-columns: 1fr;
+    }
+    .showcase__tabs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 780px) {
+    .nav__links {
+      display: none;
+    }
+    .hero {
+      padding: 44px 0 32px;
+    }
+    .section {
+      padding: 56px 0;
+    }
+    .features-grid,
+    .pkg-grid {
+      grid-template-columns: 1fr;
+    }
+    .showcase__stage {
+      padding: 10px;
+    }
+    .showcase__tabs {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .showcase__tab {
+      padding: 7px 6px;
+    }
+    .showcase__tab-label {
+      font-size: 12px;
+    }
+    .step {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .container {
+      padding: 0 16px;
+    }
+    .nav__inner {
+      height: 60px;
+    }
+    .btn--hide-mobile {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .showcase__tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .hero__cta .btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Sticky Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark">
+        <svg width="24" height="24" viewBox="0 0 112 112" aria-hidden="true">
+          <path d="M56 12 L68 27 L56 42 L44 27 Z" fill="#FFFFFF"/>
+          <path d="M56 20 L61.5 27 L56 34 L50.5 27 Z" fill="#171614"/>
+          <path d="M56 49 C45 43, 27 42, 16 46 L16 74 C27 70, 45 71, 56 78 C67 71, 85 70, 96 74 L96 46 C85 42, 67 43, 56 49 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="56" y1="49" x2="56" y2="78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="28" y1="88" x2="84" y2="88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          <line x1="40" y1="97" x2="72" y2="97" stroke="#A69F95" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand__name" style="display:block;">安泊阅读</span>
+        <span class="brand__en" style="display:block;">Amber Reader</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#showcase">实机界面</a>
+      <a href="#features">产品特点</a>
+      <a href="#download">立即下载</a>
+      <a href="#install">安装教程</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm btn--hide-mobile" href="https://github.com/sontallive/amber-reader" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.3 9.4 7.87 10.92.58.11.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn--primary btn--sm" href="#download">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__pill">
+        <span class="hero__dot"></span>
+        <span>专为越狱 Kindle 原生打造</span>
+        <span>·</span>
+        <span data-release-tag>v0.1.1</span>
+      </div>
+
+      <h1 class="hero__title"><span class="nowrap">心安一隅，</span><span class="nowrap">静静<em>读书</em>。</span></h1>
+      <p class="hero__lead">
+        安泊阅读（Amber Reader）是一款从零为墨水屏原生设计的轻量级 Kindle 阅读器。采用 16 阶电子纸直绘，将本地多格式图文漫画与开放书源收进同一座书架。
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#download">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          立即下载安装包
+        </a>
+        <a class="btn btn--ghost" href="#install">四步安装教程</a>
+        <a class="btn btn--ghost" href="https://github.com/sontallive/amber-reader/issues" target="_blank" rel="noopener">反馈与建议</a>
+      </div>
+
+      <div class="hero__meta">
+        <span>作者：独唱团</span>
+        <span>TXT / EPUB / MOBI / AZW3</span>
+        <span>兼容 Legado 书源 · Z-Library · OPDS</span>
+        <span>免费使用 · 闭源分发</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Interactive Real-Device Gallery ===== -->
+  <section class="showcase" id="showcase" aria-label="实机界面展示">
+    <div class="container">
+      <div class="showcase__stage">
+        <div class="showcase__viewport" id="stageViewport" role="button" tabindex="0" aria-label="点击放大查看高清实机图">
+          <img class="showcase__img" id="stageImg" src="assets/promo/01-brand-hero.png" alt="安泊阅读首页与沉浸阅读实机展示">
+          <span class="showcase__zoom-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            点击看高清大图
+          </span>
+        </div>
+
+        <div class="showcase__tabs" role="tablist" aria-label="切换实机场景">
+          <button class="showcase__tab" role="tab" aria-selected="true" data-idx="0">
+            <span class="showcase__thumb"><img src="assets/promo/01-brand-hero.png" alt="" loading="lazy"></span>
+            <span class="showcase__tab-label"><span class="showcase__tab-num">01</span>首页与全景</span>
+          </button>
+          <button class="showcase__tab" role="tab" aria-selected="false" data-idx="1">
+            <span class="showcase__thumb"><img src="assets/promo/02-reading-highlights.png" alt="" loading="lazy"></span>
+            <span class="showcase__tab-label"><span class="showcase__tab-num">02</span>五种画线</span>
+          </button>
+          <button class="showcase__tab" role="tab" aria-selected="false" data-idx="2">
+            <span class="showcase__thumb"><img src="assets/promo/03-manga-fullscreen.png" alt="" loading="lazy"></span>
+            <span class="showcase__tab-label"><span class="showcase__tab-num">03</span>全屏漫画</span>
+          </button>
+          <button class="showcase__tab" role="tab" aria-selected="false" data-idx="3">
+            <span class="showcase__thumb"><img src="assets/promo/04-sources-plugins.png" alt="" loading="lazy"></span>
+            <span class="showcase__tab-label"><span class="showcase__tab-num">04</span>书源与插件</span>
+          </button>
+          <button class="showcase__tab" role="tab" aria-selected="false" data-idx="4">
+            <span class="showcase__thumb"><img src="assets/promo/05-stats-control.png" alt="" loading="lazy"></span>
+            <span class="showcase__tab-label"><span class="showcase__tab-num">05</span>统计与硬件</span>
+          </button>
+          <button class="showcase__tab" role="tab" aria-selected="false" data-idx="5">
+            <span class="showcase__thumb"><img src="assets/promo/06-screensaver-quotes.png" alt="" loading="lazy"></span>
+            <span class="showcase__tab-label"><span class="showcase__tab-num">06</span>划线屏保</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">产品特点</div>
+        <h2 class="section__title">把清朗的留白，还给墨水屏与文字本身。</h2>
+        <p class="section__desc">直连 Kindle 原生刷新、触控、实体翻页键与系统输入法，没有冗杂弹窗，只保留阅读真正需要的一切。</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3 class="card__title">全格式本地精排与自定义字体</h3>
+          <p class="card__text">原生支持 TXT 与无 DRM 的 EPUB 2/3、MOBI、AZW3、AZW，自动扫描原生 <code>documents/</code> 目录。支持嵌入字体、本地 TTF/OTF 分角色配置（衬线/楷体/中西文分字体）、四边独立留白与 16 阶棉纸/宣纸/自定义背景。</p>
+          <div class="card__tags">
+            <span class="tag">TXT / EPUB / AZW3</span>
+            <span class="tag">四边独立边距</span>
+            <span class="tag">16 阶纸纹</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <h3 class="card__title">无边框全屏漫画阅读</h3>
+          <p class="card__text">EPUB / MOBI / AZW3 纯图章节自动识别进入无边框全屏，支持自动裁边、双页横图旋转与日漫右翻；图文混排章节支持点击插图全屏放大查看，点对点灰阶保留清晰网点。</p>
+          <div class="card__tags">
+            <span class="tag">纯图自动全屏</span>
+            <span class="tag">自动裁边</span>
+            <span class="tag">日漫右翻</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3 class="card__title">五种画线笔触与划线引文屏保</h3>
+          <p class="card__text">长按选词支持跨页连续画线，内置横线、虚线、波浪、规整与手绘五种墨水屏专属笔触，正文下拉即挂书签。合盖休眠可展示原版封面、系统屏保，或自动轮换 5 款高定 16 阶书摘屏保。</p>
+          <div class="card__tags">
+            <span class="tag">跨页画线</span>
+            <span class="tag">经典/小票/邮票屏保</span>
+            <span class="tag">下拉书签</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/></svg>
+          </div>
+          <h3 class="card__title">兼容 Legado 书源与离线追更</h3>
+          <p class="card__text">支持单书源、书源数组、本地 JS 书源与订阅链接导入；内置全源并发搜书、发现页浏览、书架追更、智能换源、后台批量下载缓存以及 Legado 格式正文净化规则。</p>
+          <div class="card__tags">
+            <span class="tag">声明式 + JS 书源</span>
+            <span class="tag">批量下载</span>
+            <span class="tag">正文净化</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>
+          </div>
+          <h3 class="card__title">书库插件与手机扫码网页管理</h3>
+          <p class="card__text">原生内置 Z-Library、OPDS（Kavita / Calibre / Komga）与 WebDAV 书库插件，一键直下至 Kindle 本地书库；支持局域网手机扫码打开网页管理端，告别繁琐数据线维护书源与背景图。</p>
+          <div class="card__tags">
+            <span class="tag">Z-Library / OPDS</span>
+            <span class="tag">WebDAV 进度同步</span>
+            <span class="tag">手机扫码管理</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 class="card__title">硬件直控、阅读统计与极度省电</h3>
+          <p class="card__text">7/30 天阅读统计与电量日志清晰可查；原生直控前光、Wi-Fi、蓝牙与 REGAL 刷新策略；支持智能 Wi-Fi 自动休眠断网、对角双指原生截屏以及 Ed25519 签名 A/B 双槽在线更新。</p>
+          <div class="card__tags">
+            <span class="tag">智能 Wi-Fi</span>
+            <span class="tag">电量日志</span>
+            <span class="tag">安全在线更新</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Download Center ===== -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">获取安装包</div>
+        <h2 class="section__title">按 Kindle 固件三选一，下载即可安装。</h2>
+        <p class="section__desc">安装包均由 GitHub Releases 官方分发，不含源码。后续升级可直接在应用内「设置 → 关于安泊阅读」一键在线更新。</p>
+      </div>
+
+      <div class="download-banner">
+        <div class="download-banner__info">
+          <span class="version-badge" data-release-tag>v0.1.1</span>
+          <span id="releaseDate">最新版 · 官方发布包</span>
+        </div>
+        <div class="download-banner__links">
+          <a id="releaseNotesLink" href="https://github.com/sontallive/amber-reader/releases/latest" target="_blank" rel="noopener">查看更新日志 ↗</a>
+          <a href="https://github.com/sontallive/amber-reader/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256 校验值 ↗</a>
+        </div>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg pkg--featured">
+          <div class="pkg__top">
+            <span class="pkg__badge">推荐 · 新固件首选</span>
+            <span class="pkg__size" data-size="amber-reader-kindlehf.tar.gz">约 10 MB</span>
+          </div>
+          <h3 class="pkg__title">硬浮点版（kindlehf）</h3>
+          <div class="pkg__file">amber-reader-kindlehf.tar.gz</div>
+          <p class="pkg__desc">适用于固件 <strong>5.16.3 及以上</strong> 的硬浮点越狱机型，如 KPW5 / KPW6 / KPW7、Oasis 3 新固件、Scribe 等。体积更小巧。</p>
+          <a class="btn btn--primary pkg__btn" href="https://github.com/sontallive/amber-reader/releases/latest/download/amber-reader-kindlehf.tar.gz">下载 kindlehf 版</a>
+        </article>
+
+        <article class="pkg">
+          <div class="pkg__top">
+            <span class="pkg__badge">不确定版本选这个</span>
+            <span class="pkg__size" data-size="amber-reader-universal.tar.gz">约 19 MB</span>
+          </div>
+          <h3 class="pkg__title">双架构通用版（universal）</h3>
+          <div class="pkg__file">amber-reader-universal.tar.gz</div>
+          <p class="pkg__desc">同时内置软浮点与硬浮点双版本，启动器会自动识别当前 Kindle 系统架构。如果不清楚自己的固件版本，直接下载通用版即可。</p>
+          <a class="btn btn--amber pkg__btn" href="https://github.com/sontallive/amber-reader/releases/latest/download/amber-reader-universal.tar.gz">下载 universal 通用版</a>
+        </article>
+
+        <article class="pkg">
+          <div class="pkg__top">
+            <span class="pkg__badge">早期旧固件</span>
+            <span class="pkg__size" data-size="amber-reader-kindlepw2.tar.gz">约 10 MB</span>
+          </div>
+          <h3 class="pkg__title">软浮点版（kindlepw2）</h3>
+          <div class="pkg__file">amber-reader-kindlepw2.tar.gz</div>
+          <p class="pkg__desc">适用于固件 <strong>5.16.3 以下</strong> 的早期软浮点越狱 Kindle 设备，保留完整阅读、书源、插件与屏保能力。</p>
+          <a class="btn btn--ghost pkg__btn" href="https://github.com/sontallive/amber-reader/releases/latest/download/amber-reader-kindlepw2.tar.gz">下载 kindlepw2 版</a>
+        </article>
+      </div>
+
+      <div class="prereq-note">
+        <strong>使用前提：</strong>Kindle 需已完成越狱（如 WinterBreak / LanguageBreak / AdBreak / xjb 等），并具备 <strong>Universal Hotfix（SH Integration）/ KPM</strong>（书库直接启动）或 <strong>KUAL</strong> 中的任意一种启动环境。Release 页面上的 <code>update.json</code> 与 <code>amber-update-*.zip</code> 仅供应用内自动更新使用，手动安装无需下载。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Installation Guide ===== -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">安装教程</div>
+        <h2 class="section__title">解压、拷入、启动，四步完成上手。</h2>
+        <p class="section__desc">应用本体与可选入口清晰分离，不修改系统分区，卸载也只需删掉对应目录。</p>
+      </div>
+
+      <div class="install-layout">
+        <div class="steps">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div>
+              <h3 class="step__title">完整解压 .tar.gz 安装包</h3>
+              <p class="step__body">在电脑上用 7-Zip / Bandizip / 系统归档工具完整解压（不要把压缩包直接放进 Kindle）。解压后可见 <code>amber-reader/</code>、<code>extensions/amber-reader/</code> 与 <code>documents/AmberReader.sh</code>。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">2</div>
+            <div>
+              <h3 class="step__title">连接 Kindle 并拷贝应用本体（必需）</h3>
+              <p class="step__body">USB 机型直接打开 <code>Kindle</code> 盘符，MTP 机型（如 KPW6 / KPW7）打开 <code>此电脑 → Kindle → Internal Storage</code>（macOS 可用 OpenMTP）。将整个 <code>amber-reader</code> 文件夹复制到根目录 → <code>/mnt/us/amber-reader/</code>。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">3</div>
+            <div>
+              <h3 class="step__title">按需添加书库或 KUAL 启动入口</h3>
+              <p class="step__body"><strong>书库直启（推荐）</strong>：将 <code>AmberReader.sh</code> 复制进 Kindle 原有的 <code>documents/</code> 目录。<br><strong>KUAL 启动</strong>：将 <code>extensions/amber-reader/</code> 子文件夹复制进 Kindle 原有的 <code>extensions/</code> 目录。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">4</div>
+            <div>
+              <h3 class="step__title">断开数据线，点击「安泊阅读」开启</h3>
+              <p class="step__body">安全弹出并拔线后，等待几秒书库完成索引，直接点击带封面图标的「安泊阅读」或从 <strong>KUAL → 安泊阅读</strong> 启动。已有 <code>documents/</code> 中的本地书会自动扫描显示。</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="tree-card">
+            <div class="tree-card__head">
+              <span>Kindle 最终目录结构</span>
+              <span>/mnt/us/</span>
+            </div>
+<pre>Kindle 根目录 (/mnt/us/)
+├── <span class="hi">amber-reader/</span>            <span class="muted"># 应用本体（必需）</span>
+│   ├── start.sh             <span class="muted"># 打开就能直接看到，勿套娃</span>
+│   ├── amber-reader-*       <span class="muted"># 主程序</span>
+│   ├── native-input-*       <span class="muted"># 原生输入法组件</span>
+│   ├── icon.png
+│   ├── assets/ &amp; licenses/
+│   └── books/ &amp; fonts/
+├── extensions/
+│   └── <span class="hi">amber-reader/</span>        <span class="muted"># KUAL 菜单入口（可选）</span>
+│       ├── config.xml
+│       └── menu.json
+└── documents/
+    └── <span class="hi">AmberReader.sh</span>       <span class="muted"># 书库快捷入口（可选）</span></pre>
+          </div>
+
+          <div class="warn-box">
+            <strong>macOS 拷贝提醒：</strong>请勿把顶层 <code>documents</code> 或 <code>extensions</code> 文件夹直接拖入并点击「替换（Replace）」，以免覆盖 Kindle 原有电子书或其他 KUAL 插件；请仅拷贝其中的子文件或选择「合并」。
+          </div>
+        </div>
+      </div>
+
+      <div class="dir-table-wrap">
+        <table class="dir-table">
+          <thead>
+            <tr>
+              <th>常用目录（相对 Kindle 根目录）</th>
+              <th>用途说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>documents/</code> 或 <code>amber-reader/books/</code></td>
+              <td>放置本地 <code>.txt</code> / <code>.epub</code> / <code>.mobi</code> / <code>.azw3</code> / <code>.azw</code> 电子书，进入书架点「刷新」即可扫描</td>
+            </tr>
+            <tr>
+              <td><code>fonts/</code> 或 <code>amber-reader/fonts/</code></td>
+              <td>放置自定义正文字体（<code>.ttf</code> / <code>.otf</code>）；菜单界面默认沿用 Kindle 固件字体</td>
+            </tr>
+            <tr>
+              <td><code>backgrounds/</code> 或 <code>amber-reader/backgrounds/</code></td>
+              <td>放置自定义阅读背景图（JPG / PNG / WebP），也可在手机扫码网页管理端直接上传</td>
+            </tr>
+            <tr>
+              <td><code>screenshots/</code></td>
+              <td>应用内同时按住对角线两个角生成的灰度 PNG 截屏（与 Kindle 系统共用，卸载时保留）</td>
+            </tr>
+            <tr>
+              <td><code>amber-reader/amber.log</code></td>
+              <td>应用运行与启动器日志，提交兼容性或异常 Issue 时建议附上</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div class="eyebrow">常见问题</div>
+        <h2 class="section__title">使用、更新与故障排查</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>后续发布新版本时，如何升级？需要重新插电脑吗？</summary>
+          <div class="faq-item__body">
+            不需要。联网后打开 <strong>「设置 → 关于安泊阅读」</strong> 即可检查更新，仅在你确认点击「下载并更新」后拉取匹配本机架构的单份更新包（约 10 MB）。更新采用 Ed25519 签名与 SHA-256 校验，通过独立 A/B 更新槽生效，若试启动失败会自动回退至上一可用版本，不丢失书籍、书源与阅读进度。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>书库里看不到「安泊阅读」，或点击后没有反应怎么办？</summary>
+          <div class="faq-item__body">
+            请先确认设备已安装并启用 <strong>SH Integration</strong>（随 Universal Hotfix 提供）或 <strong>KPM</strong>，且 <code>AmberReader.sh</code> 已放入 <code>/mnt/us/documents/</code>；若无书库脚本支持，请使用 <strong>KUAL → 安泊阅读</strong> 启动。若点击后闪退，请核对 <code>/mnt/us/amber-reader/start.sh</code> 是否直接存在于该层（避免解压套娃成 <code>amber-reader/amber-reader/</code>），并查看 <code>amber-reader/amber.log</code>。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>支持哪些电子书格式？为什么个别书籍没有扫描出来？</summary>
+          <div class="faq-item__body">
+            支持 <strong>TXT</strong> 以及无 DRM 加密的 <strong>EPUB（2/3）、MOBI、AZW3、AZW</strong>（暂不支持 KFX、PDF 或带 DRM 加密的文件）。扫描时会自动跳过隐藏目录、<code>.sdr</code> 文件夹、系统词典、受加密保护以及空/损坏文件。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>运行中遇到卡屏或异常退出，系统桌面没有恢复怎么办？</summary>
+          <div class="faq-item__body">
+            若有 SSH 环境，直接执行 <code>sh /mnt/us/amber-reader/start.sh --recover</code> 即可安全恢复 Kindle 原生桌面；若无 SSH，长按电源键强制重启 Kindle，重启后启动器会自动清理失效锁文件。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>如何彻底卸载？会删除我的电子书或字体吗？</summary>
+          <div class="faq-item__body">
+            正常退出安泊阅读后连接电脑，删除 <code>/mnt/us/amber-reader/</code>，以及按需安装的 <code>/mnt/us/extensions/amber-reader/</code> 与 <code>/mnt/us/documents/AmberReader.sh</code>（含同名 <code>.sdr</code>）即可。不会触碰 Kindle 共享目录 <code>documents/</code> 中的电子书、<code>fonts/</code> 字体、<code>backgrounds/</code> 背景或 <code>screenshots/</code> 截屏。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>遇到机型兼容或使用问题，去哪里反馈？</summary>
+          <div class="faq-item__body">
+            欢迎前往 <a href="https://github.com/sontallive/amber-reader/issues/new/choose" target="_blank" rel="noopener">GitHub Issues</a> 提交反馈，附上你的 Kindle 机型、系统固件版本、安泊阅读版本号以及 <code>/mnt/us/amber-reader/amber.log</code> 对应日志，便于快速定位修复。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="brand">
+        <span class="brand__mark">
+          <svg width="24" height="24" viewBox="0 0 112 112" aria-hidden="true">
+            <path d="M56 12 L68 27 L56 42 L44 27 Z" fill="#FFFFFF"/>
+            <path d="M56 20 L61.5 27 L56 34 L50.5 27 Z" fill="#171614"/>
+            <path d="M56 49 C45 43, 27 42, 16 46 L16 74 C27 70, 45 71, 56 78 C67 71, 85 70, 96 74 L96 46 C85 42, 67 43, 56 49 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="56" y1="49" x2="56" y2="78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="28" y1="88" x2="84" y2="88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="40" y1="97" x2="72" y2="97" stroke="#A69F95" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name" style="display:block;">安泊阅读 · Amber Reader</span>
+          <span class="brand__en" style="display:block;">心安一隅 · 静静读书 · 独唱团</span>
+        </span>
+      </div>
+
+      <div class="footer__links">
+        <a href="https://github.com/sontallive/amber-reader" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/sontallive/amber-reader/releases" target="_blank" rel="noopener">历史版本</a>
+        <a href="https://github.com/sontallive/amber-reader/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/sontallive/amber-reader/tree/main/licenses" target="_blank" rel="noopener">第三方开源许可</a>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p><strong>独立声明：</strong>安泊阅读（Amber Reader）由独唱团独立开发，与 Amazon、Kindle 及 Legado 官方无关，相关名称及商标归各自权利人所有。</p>
+      <p><strong>内容免责与发布说明：</strong>本软件仅提供本地文档排版与开放规则解析能力，不提供、不内置亦不存储任何书籍或书源内容；软件采用闭源方式免费分发，第三方开源组件许可详见仓库 <code>licenses/</code> 目录。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Lightbox Modal ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清实机大图预览">
+  <div class="lightbox__inner">
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <div class="lightbox__bar">
+      <span id="lightboxCaption"></span>
+      <div class="lightbox__btns">
+        <button class="lightbox__btn" id="lbPrev" aria-label="上一张">← 上一张</button>
+        <button class="lightbox__btn" id="lbNext" aria-label="下一张">下一张 →</button>
+        <button class="lightbox__btn" id="lbClose" aria-label="关闭预览">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const SLIDES = [
+    { src: "assets/promo/01-brand-hero.png", title: "01 / 06 · 安泊阅读首页与沉浸正文实机画面" },
+    { src: "assets/promo/02-reading-highlights.png", title: "02 / 06 · 五种纸面画线笔触与自定义排版" },
+    { src: "assets/promo/03-manga-fullscreen.png", title: "03 / 06 · 纯图全屏高清漫画阅览" },
+    { src: "assets/promo/04-sources-plugins.png", title: "04 / 06 · 兼容 Legado 书源、Z-Library 与 OPDS 插件" },
+    { src: "assets/promo/05-stats-control.png", title: "05 / 06 · 阅读统计与 Kindle 原生硬件直控" },
+    { src: "assets/promo/06-screensaver-quotes.png", title: "06 / 06 · 划线引文待机屏保（五款 16 阶高定版式）" }
+  ];
+
+  let current = 0;
+  const stageImg = document.getElementById("stageImg");
+  const stageViewport = document.getElementById("stageViewport");
+  const tabs = Array.from(document.querySelectorAll(".showcase__tab"));
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+
+  function selectSlide(idx) {
+    current = (idx + SLIDES.length) % SLIDES.length;
+    const item = SLIDES[current];
+    stageImg.src = item.src;
+    stageImg.alt = item.title;
+    tabs.forEach((btn, i) => btn.setAttribute("aria-selected", String(i === current)));
+    if (lightbox.classList.contains("is-open")) {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title;
+      lightboxCaption.textContent = item.title;
+    }
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => selectSlide(Number(btn.dataset.idx)));
+  });
+
+  function openLightbox() {
+    const item = SLIDES[current];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxCaption.textContent = item.title;
+    lightbox.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+
+  stageViewport.addEventListener("click", openLightbox);
+  stageViewport.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openLightbox();
+    }
+  });
+  document.getElementById("lbPrev").addEventListener("click", () => selectSlide(current - 1));
+  document.getElementById("lbNext").addEventListener("click", () => selectSlide(current + 1));
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") selectSlide(current - 1);
+    if (e.key === "ArrowRight") selectSlide(current + 1);
+  });
+
+  // Live fetch latest GitHub release tag & exact package sizes (gracefully falls back if offline)
+  fetch("https://api.github.com/repos/sontallive/amber-reader/releases/latest", {
+    headers: { Accept: "application/vnd.github+json" }
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || !data.tag_name) return;
+      document.querySelectorAll("[data-release-tag]").forEach((el) => {
+        el.textContent = data.tag_name;
+      });
+      if (data.html_url) {
+        const link = document.getElementById("releaseNotesLink");
+        if (link) link.href = data.html_url;
+      }
+      if (data.published_at) {
+        const d = new Date(data.published_at);
+        if (!Number.isNaN(d.getTime())) {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, "0");
+          const day = String(d.getDate()).padStart(2, "0");
+          const el = document.getElementById("releaseDate");
+          if (el) el.textContent = `发布日期：${y}-${m}-${day} · GitHub 官方发布包`;
+        }
+      }
+      if (Array.isArray(data.assets)) {
+        data.assets.forEach((asset) => {
+          const el = document.querySelector(`[data-size="${asset.name}"]`);
+          if (el && typeof asset.size === "number") {
+            el.textContent = `${(asset.size / (1024 * 1024)).toFixed(1)} MB`;
+          }
+        });
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
