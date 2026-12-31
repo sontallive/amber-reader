@@ -1,0 +1,26 @@
+name: 功能建议与机型适配（Feature / Compatibility）
+description: 提出新功能想法、交互优化建议，或反馈特定 Kindle 机型的实测兼容情况
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 建议内容或使用场景
+      description: 请描述你希望新增/改进的功能，或你在哪款 Kindle 机型上的体验反馈
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Kindle 机型与固件版本（可选）
+      placeholder: 例如：Kindle Scribe / 固件 5.17.x
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: 补充说明（可选）
+      description: 如有参考交互、截图或具体细节，可在此补充
+    validations:
+      required: false

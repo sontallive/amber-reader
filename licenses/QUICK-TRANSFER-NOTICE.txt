@@ -1,0 +1,7 @@
+The simplified/traditional Chinese dictionaries t2s.txt and s2t.txt are
+unmodified resources from com.github.liuyueyi:quick-transfer-core:0.2.17
+(tc/t2s.txt and tc/s2t.txt). The published POM inherits the Apache 2.0
+license from com.github.liuyueyi:quick-chinese-transfer:0.2. See LICENSE-2.0.txt.
+The upstream project credits HanLP and chinese-utils for its dictionaries.
+Upstream: https://github.com/liuyueyi/quick-chinese-transfer
+JAR SHA-256: 35736484ea26ae4452bd24c713c61a171f80b5fd842ab17c5c6411c3d5fa7a70

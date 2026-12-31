@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 下载最新安装包（Releases）
+    url: https://github.com/sontallive/amber-reader/releases
+    about: 前往 Releases 页面获取最新版安泊阅读安装包
