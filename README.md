@@ -79,15 +79,18 @@
 - **必要前提**：Kindle 需已完成越狱（如 WinterBreak / LanguageBreak / AdBreak / xjb 等），并至少具备以下一种启动方式（二选一，也可以同时保留）：
   - **书库直接启动（推荐）**：已安装 **Universal Hotfix**（开启 SH Integration）或 **KPM**，可直接从 Kindle 原生书库点击 **「安泊阅读」** 封面启动；
   - **KUAL 启动**：已安装 **KUAL**，在 KUAL 菜单中选择 **「安泊阅读」** 启动。
-- **无需手动区分固件版本**：安装包内置 `kindlehf`（固件 **5.16.3 及以上**，如 KPW5 / KPW6 / KPW7 / Oasis 3 新固件等）与 `kindlepw2`（早期软浮点固件）双版本程序，启动时会自动选择。
+- **选择适合的安装包（三选一）**：
+  - **`amber-reader-kindlehf.tar.gz`**（推荐，约 10 MB）：适用于固件 **5.16.3 及以上** 的硬浮点系统（如 KPW5 / KPW6 / KPW7 / Oasis 3 新固件 / Scribe 等）；
+  - **`amber-reader-kindlepw2.tar.gz`**（约 10 MB）：适用于固件 **5.16.3 以下** 的早期软浮点系统；
+  - **`amber-reader-universal.tar.gz`**（约 19 MB）：**通用全兼容版**（内置双架构，启动时自动判断固件类型；不确定自己固件版本时直接选这个）。
 - **兼容性提示**：目前已在 Kindle Oasis 3、KPW7（5.20+）等机型联调；不同固件与硬件平台的触控、刷新、实体键及休眠表现可能存在差异，欢迎在 [Issues](https://github.com/sontallive/amber-reader/issues) 中反馈你的机型与实测结果。
 
 ### 第二步：下载并解压安装包
 
-1. 前往本仓库 [Releases](https://github.com/sontallive/amber-reader/releases) 页面，下载最新版本的 **`amber-reader.tar.gz`**。
+1. 前往本仓库 [Releases](https://github.com/sontallive/amber-reader/releases) 页面，按上面说明选择下载对应的 **`.tar.gz`** 安装包（页面上的 `update.json` 与 `amber-update-*.zip` 仅供应用内自动更新使用，手动安装无需下载）。
 2. 在电脑上将其**完整解压**：
    - **Windows**：使用 7-Zip / Bandizip / WinRAR 或系统自带解压工具解压（部分工具需先解压 `.gz` 得到 `.tar`，再解压 `.tar`）；
-   - **macOS / Linux**：双击或执行 `tar -xzf amber-reader.tar.gz` 即可。
+   - **macOS / Linux**：双击或执行 `tar -xzf amber-reader-*.tar.gz` 即可。
 3. 解压完成后，你应该能直接看到以下 3 个目录（不要把压缩包本身直接拷进 Kindle）：
    - `amber-reader/` —— 应用本体与资源（**必需**）
    - `extensions/amber-reader/` —— KUAL 菜单入口，仅含 `config.xml` 与 `menu.json`（使用 KUAL 时需要）
@@ -111,11 +114,10 @@
 
 ```text
 Kindle 根目录 (/mnt/us/)
-├── amber-reader/                  # 应用本体（必需，里面直接能看到 start.sh 与 amber-reader-*）
-│   ├── amber-reader-kindlehf
-│   ├── amber-reader-kindlepw2
-│   ├── native-input-kindlehf
-│   ├── native-input-kindlepw2
+├── amber-reader/                  # 应用本体（必需，里面直接能看到 start.sh 与对应架构主程序）
+│   ├── amber-reader-kindlehf      # 仅 kindlehf 与 universal 包包含
+│   ├── amber-reader-kindlepw2     # 仅 kindlepw2 与 universal 包包含
+│   ├── native-input-*
 │   ├── start.sh
 │   ├── icon.png
 │   ├── assets/
@@ -156,10 +158,18 @@ Kindle 根目录 (/mnt/us/)
 
 ## 升级与卸载
 
-### 升级到新版本
+### 在线自动更新（推荐）
+
+连接 Wi-Fi 后，打开 **「设置 → 关于安泊阅读」** 会自动检查最新版本（也可以点击「检查更新」手动查询）：
+
+1. 发现新版本后会展示版本号、安装包大小与更新说明，**仅在你点击「下载并更新」后才会下载**，且只会拉取匹配本机架构的单份压缩包（约 10 MB）。
+2. 更新包采用 Ed25519 签名与 SHA-256 校验，写入独立 A/B 更新槽；就绪后可点击 **「立即重启更新」**，或选择下次打开应用时自动生效。
+3. 若新版试启动异常或中途断电，下次打开会自动回退到此前可正常使用的版本，不丢失阅读进度与书源数据。
+
+### 手动覆盖升级
 
 1. 请先在应用内正常退出正在运行的旧版「安泊阅读」（不要在运行中直接强行覆盖）。
-2. 下载并解压新版 `amber-reader.tar.gz`，按「安装教程 · 第三步」将对应程序文件合并覆盖到 Kindle（`/mnt/us/amber-reader/`，以及你所使用的 `/mnt/us/extensions/amber-reader/` 或 `/mnt/us/documents/AmberReader.sh`）。
+2. 下载并解压新版对应的 `.tar.gz` 安装包（`kindlehf` / `kindlepw2` / `universal`），按「安装教程 · 第三步」将对应程序文件合并覆盖到 Kindle（`/mnt/us/amber-reader/`，以及你所使用的 `/mnt/us/extensions/amber-reader/` 或 `/mnt/us/documents/AmberReader.sh`）。
 3. 升级仅更新程序与资源文件，**不会清空或覆盖**你的书籍、字体、背景、阅读进度、书签划线、账号配置与书源数据。
 
 ### 彻底卸载
