@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="#界面展示">界面展示</a> ·
   <a href="#安装教程">安装教程</a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="#产品特点">产品特点</a> ·
@@ -31,6 +32,26 @@
 > [!NOTE]
 > 本仓库为 **安泊阅读（Amber Reader）** 的**成品安装包发布与问题反馈（Issues）仓库**，不开放客户端源代码。
 > 请前往 [Releases](https://github.com/sontallive/amber-reader/releases) 下载最新版本安装包，如遇到机型兼容、排版、书源或休眠问题，欢迎提交 [Issue](https://github.com/sontallive/amber-reader/issues/new/choose)。
+
+## 界面展示
+
+> 以下画面均为 Kindle Paperwhite（`1272 × 1696`，300 PPI）实机原生截屏合成展示。
+
+<p align="center">
+  <img src="assets/promo/01-brand-hero.png" alt="安泊阅读首页与沉浸阅读实机展示" width="100%" />
+</p>
+
+| 沉浸排版与五种画线笔触 | 全屏高清漫画阅览 |
+| :---: | :---: |
+| ![沉浸排版与五种画线笔触](assets/promo/02-reading-highlights.png) | ![全屏高清漫画阅览](assets/promo/03-manga-fullscreen.png) |
+
+| 兼容 Legado 书源与书库插件 | 阅读统计与 Kindle 原生硬件直控 |
+| :---: | :---: |
+| ![兼容 Legado 书源与书库插件](assets/promo/04-sources-plugins.png) | ![阅读统计与 Kindle 原生硬件直控](assets/promo/05-stats-control.png) |
+
+<p align="center">
+  <img src="assets/promo/06-screensaver-quotes.png" alt="划线引文待机屏保" width="100%" />
+</p>
 
 ## 产品特点
 
