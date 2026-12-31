@@ -82,11 +82,14 @@
 
 ```text
 Kindle 根目录 (/mnt/us/)
+├── amber-reader/              # 核心程序、启动器、图标与组件许可（必需）
 ├── extensions/
-│   └── amber-reader/          # 核心程序、启动器、图标与组件许可（必需）
+│   └── amber-reader/          # KUAL 菜单入口，仅含 config.xml 与 menu.json（使用 KUAL 时拷贝，可选）
 └── documents/
     └── AmberReader.sh         # 书库直接启动入口（使用 SH Integration / KPM 时拷贝，可选）
 ```
+
+> 提示：若仅使用书库快捷入口（SH Integration / KPM），可不拷贝 `extensions/amber-reader/`；若仅使用 KUAL，可不拷贝 `documents/AmberReader.sh`。
 
 3. 安全弹出 Kindle 并拔下数据线。
 4. 启动方式（二选一）：
@@ -96,7 +99,7 @@ Kindle 根目录 (/mnt/us/)
 ### 升级版本
 
 1. 请先从应用内正常退出正在运行的旧版「安泊阅读」。
-2. 将新版 `amber-reader.tar.gz` 中的文件覆盖到 `/mnt/us/extensions/amber-reader/`（如使用书库入口，同步覆盖 `/mnt/us/documents/AmberReader.sh`）。
+2. 将新版 `amber-reader.tar.gz` 中的文件合并覆盖到 Kindle 根目录（`/mnt/us/amber-reader/`；如使用 KUAL 或书库入口，同步覆盖 `/mnt/us/extensions/amber-reader/` 或 `/mnt/us/documents/AmberReader.sh`）。
 3. 升级不会覆盖或清空你的书籍、字体、背景、阅读进度、书签划线与书源配置。
 
 ---
@@ -105,14 +108,14 @@ Kindle 根目录 (/mnt/us/)
 
 | 路径（相对 Kindle 根目录 `/mnt/us/`） | 用途说明 |
 | --- | --- |
-| `documents/` 或 `extensions/amber-reader/books/` | 放置本地 `.txt` / `.epub` / `.mobi` / `.azw3` / `.azw` 电子书（进入书架点刷新即可扫描） |
-| `fonts/` 或 `extensions/amber-reader/fonts/` | 放置自定义正文字体（`.ttf` / `.otf`）；界面菜单默认沿用 Kindle 固件自带中文字体 |
-| `backgrounds/` 或 `extensions/amber-reader/backgrounds/` | 放置自定义阅读背景图（`.jpg` / `.png` / `.webp`，也可通过手机网页管理端上传） |
-| `extensions/amber-reader/imports/` | 放置待导入的 Legado 书源 JSON 或 `.js` 文件（亦支持网页管理端直接上传/粘贴） |
-| `extensions/amber-reader/replaceRule.json` | 正文净化规则文件（亦可在网页管理端可视化编辑与预览） |
-| `extensions/amber-reader/webdav.json` | 可选的 Legado 格式 WebDAV 阅读进度同步配置 |
-| `extensions/amber-reader/amber.log` | 应用运行与启动器日志（反馈问题时可附上） |
-| `extensions/amber-reader/diagnostics.jsonl` | 书源搜索与拉取的脱敏诊断日志（不含账号密码或正文） |
+| `documents/` 或 `amber-reader/books/` | 放置本地 `.txt` / `.epub` / `.mobi` / `.azw3` / `.azw` 电子书（进入书架点刷新即可扫描） |
+| `fonts/` 或 `amber-reader/fonts/` | 放置自定义正文字体（`.ttf` / `.otf`）；界面菜单默认沿用 Kindle 固件自带中文字体 |
+| `backgrounds/` 或 `amber-reader/backgrounds/` | 放置自定义阅读背景图（`.jpg` / `.png` / `.webp`，也可通过手机网页管理端上传） |
+| `amber-reader/imports/` | 放置待导入的 Legado 书源 JSON 或 `.js` 文件（亦支持网页管理端直接上传/粘贴） |
+| `amber-reader/replaceRule.json` | 正文净化规则文件（亦可在网页管理端可视化编辑与预览） |
+| `amber-reader/webdav.json` | 可选的 Legado 格式 WebDAV 阅读进度同步配置 |
+| `amber-reader/amber.log` | 应用运行与启动器日志（反馈问题时可附上） |
+| `amber-reader/diagnostics.jsonl` | 书源搜索与拉取的脱敏诊断日志（不含账号密码或正文） |
 
 ---
 
@@ -121,7 +124,7 @@ Kindle 根目录 (/mnt/us/)
 <details>
 <summary><strong>1. 运行中遇到卡屏或异常退出，系统桌面没有恢复怎么办？</strong></summary>
 
-- **有 SSH 环境**：执行 `sh /mnt/us/extensions/amber-reader/start.sh --recover` 即可安全结束残留进程并恢复 Kindle 原生桌面。
+- **有 SSH 环境**：执行 `sh /mnt/us/amber-reader/start.sh --recover` 即可安全结束残留进程并恢复 Kindle 原生桌面。
 - **无 SSH 环境**：长按电源键强制重启 Kindle，重启后启动器会自动清理失效锁文件。
 
 </details>
@@ -139,7 +142,7 @@ Kindle 根目录 (/mnt/us/)
 提交 [Bug 报告](https://github.com/sontallive/amber-reader/issues/new?template=bug_report.yml) 时请尽量附上：
 1. Kindle 具体机型（如 KPW7 / Oasis 3 / PW5）与系统固件版本号；
 2. 安泊阅读版本号（可在「设置 → 关于安泊阅读」查看）；
-3. 清晰的操作复现步骤，以及 `/mnt/us/extensions/amber-reader/amber.log` 中对应时间段的日志。
+3. 清晰的操作复现步骤，以及 `/mnt/us/amber-reader/amber.log` 中对应时间段的日志。
 
 </details>
 
