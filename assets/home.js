@@ -100,18 +100,9 @@
 
   /* ===== 2. 3-Second Package Picker ===== */
   const PICKER_INFO = {
-    kindlehf: {
-      text: "推荐下载 <strong>硬浮点版（amber-reader-kindlehf.tar.gz）</strong>：专为固件 5.16.3 及以上 Kindle 打造，体积更轻巧（约 9.9 MB）。",
-      pkg: "kindlehf"
-    },
-    universal: {
-      text: "推荐下载 <strong>双架构通用版（amber-reader-universal.tar.gz）</strong>：同时内置新旧两套程序，启动时自动识别固件，不确定版本选它绝不会错！",
-      pkg: "universal"
-    },
-    kindlepw2: {
-      text: "推荐下载 <strong>软浮点版（amber-reader-kindlepw2.tar.gz）</strong>：专为固件 5.16.3 以下的早期软浮点 Kindle 准备，功能完整一致。",
-      pkg: "kindlepw2"
-    }
+    kindlehf: "推荐 <strong>kindlehf 硬浮点版</strong>（约 9.9 MB，固件 ≥ 5.16.3）。",
+    universal: "推荐 <strong>universal 通用版</strong>（约 19.4 MB，自动识别固件，不会选错）。",
+    kindlepw2: "推荐 <strong>kindlepw2 软浮点版</strong>（约 9.9 MB，固件 < 5.16.3）。"
   };
 
   const pickerBtns = Array.from(document.querySelectorAll("[data-pick-fw]"));
@@ -119,15 +110,14 @@
   const pkgCards = Array.from(document.querySelectorAll("[data-pkg-card]"));
 
   function applyPicker(choice) {
-    const info = PICKER_INFO[choice] || PICKER_INFO.kindlehf;
     pickerBtns.forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.dataset.pickFw === choice));
     });
     if (pickerResultText) {
-      pickerResultText.innerHTML = info.text;
+      pickerResultText.innerHTML = PICKER_INFO[choice] || PICKER_INFO.kindlehf;
     }
     pkgCards.forEach(function (card) {
-      card.classList.toggle("pkg--highlighted", card.dataset.pkgCard === info.pkg);
+      card.classList.toggle("pkg--highlighted", card.dataset.pkgCard === choice);
     });
   }
 
@@ -137,54 +127,284 @@
     });
   });
 
-  /* ===== 3. Segmented Tabs inside Install Steps (Device Connection & OS) ===== */
-  document.querySelectorAll("[data-tab-group]").forEach(function (group) {
-    const tabs = Array.from(group.querySelectorAll("[role='tab']"));
-    const panels = Array.from(group.querySelectorAll("[role='tabpanel']"));
+  /* ===== 3. Interactive 4-Step Visual Walkthrough ===== */
+  const walkTabs = Array.from(document.querySelectorAll("[data-walk-tab]"));
+  const walkPanes = Array.from(document.querySelectorAll("[data-walk-pane]"));
+  let activeStep = 1;
 
-    function activate(tabId) {
-      tabs.forEach(function (tab) {
-        tab.setAttribute("aria-selected", String(tab.dataset.tab === tabId));
-      });
-      panels.forEach(function (panel) {
-        panel.hidden = panel.dataset.panel !== tabId;
-      });
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        activate(tab.dataset.tab);
-      });
+  function showStep(step) {
+    activeStep = Math.max(1, Math.min(4, Number(step) || 1));
+    walkTabs.forEach(function (tab) {
+      tab.setAttribute("aria-selected", String(Number(tab.dataset.walkTab) === activeStep));
     });
-  });
-
-  /* ===== 4. Interactive Pre-Unplug Verification Checklist ===== */
-  const checkInputs = Array.from(document.querySelectorAll("[data-install-check]"));
-  const checkProgress = document.getElementById("checkProgress");
-  const checkFill = document.getElementById("checkFill");
-  const checkDone = document.getElementById("checkDone");
-
-  function updateChecklist() {
-    const total = checkInputs.length;
-    let done = 0;
-    checkInputs.forEach(function (input) {
-      const row = input.closest(".check-row");
-      if (input.checked) {
-        done += 1;
-        if (row) row.classList.add("is-checked");
-      } else if (row) {
-        row.classList.remove("is-checked");
-      }
+    walkPanes.forEach(function (pane) {
+      pane.hidden = Number(pane.dataset.walkPane) !== activeStep;
     });
-    if (checkProgress) checkProgress.textContent = done + " / " + total;
-    if (checkFill) checkFill.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + "%";
-    if (checkDone) checkDone.classList.toggle("is-visible", total > 0 && done === total);
   }
 
-  checkInputs.forEach(function (input) {
-    input.addEventListener("change", updateChecklist);
+  walkTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      showStep(tab.dataset.walkTab);
+    });
   });
-  updateChecklist();
+
+  document.querySelectorAll("[data-walk-go]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showStep(btn.dataset.walkGo);
+    });
+  });
+
+  // Step 1: Windows vs macOS unzip diagram toggle
+  const unzipTabs = Array.from(document.querySelectorAll("[data-unzip-os]"));
+  const unzipWinFlow = document.getElementById("unzipWinFlow");
+  const unzipMacFlow = document.getElementById("unzipMacFlow");
+
+  unzipTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const os = tab.dataset.unzipOs;
+      unzipTabs.forEach(function (t) {
+        t.setAttribute("aria-selected", String(t === tab));
+      });
+      if (unzipWinFlow) unzipWinFlow.hidden = os !== "win";
+      if (unzipMacFlow) unzipMacFlow.hidden = os !== "mac";
+    });
+  });
+
+  // Step 2: USB vs MTP OS window mockup toggle
+  const ROOT_MODES = {
+    "win-usb": {
+      path: '<span class="os-path__seg">此电脑</span><span>›</span><span class="os-path__seg os-path__seg--active">Kindle (D:)</span>',
+      tag: "这一层 = Kindle 根目录",
+      tip: "适用 KPW3 / KPW4 / KPW5、Oasis 2/3 等 USB 盘机型。连线后直接打开 Kindle 盘符即可。"
+    },
+    "win-mtp": {
+      path: '<span class="os-path__seg">此电脑</span><span>›</span><span class="os-path__seg">Kindle</span><span>›</span><span class="os-path__seg os-path__seg--active">Internal Storage</span>',
+      tag: "这一层 = Kindle 根目录",
+      tip: "适用 KPW6 / KPW7（12 代）、Colorsoft、Kindle 2024。必须双击进入 Internal Storage！"
+    },
+    "mac-usb": {
+      path: '<span class="os-path__seg">访达 Finder</span><span>›</span><span class="os-path__seg os-path__seg--active">Kindle</span>',
+      tag: "这一层 = Kindle 根目录",
+      tip: "macOS 老款 USB 机型：点开访达左侧边栏的 Kindle，右侧第一层就是根目录。"
+    },
+    "mac-mtp": {
+      path: '<span class="os-path__seg">OpenMTP</span><span>›</span><span class="os-path__seg os-path__seg--active">Kindle 顶层目录</span>',
+      tag: "这一层 = Kindle 根目录",
+      tip: 'macOS 访达不能直接读 12 代 MTP，请用免费工具 <a href="https://openmtp.ganeshrvel.com/" target="_blank" rel="noopener" style="color:var(--amber-deep);text-decoration:underline;font-weight:700;">OpenMTP ↗</a> 连接，右侧顶层即根目录。'
+    }
+  };
+
+  const rootTabs = Array.from(document.querySelectorAll("[data-root-mode]"));
+  const osPathBar = document.getElementById("osPathBar");
+  const osPathTag = document.getElementById("osPathTag");
+  const rootModeTip = document.getElementById("rootModeTip");
+
+  rootTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const cfg = ROOT_MODES[tab.dataset.rootMode];
+      if (!cfg) return;
+      rootTabs.forEach(function (t) {
+        t.setAttribute("aria-selected", String(t === tab));
+      });
+      if (osPathBar) osPathBar.innerHTML = cfg.path;
+      if (osPathTag) osPathTag.textContent = cfg.tag;
+      if (rootModeTip) rootModeTip.innerHTML = cfg.tip;
+    });
+  });
+
+  // Step 3: Interactive Drag-and-Drop Copy Diagram (Library vs KUAL vs Both)
+  const copyModeTabs = Array.from(document.querySelectorAll("[data-copy-mode]"));
+  function applyCopyMode(mode) {
+    const showLib = mode === "lib" || mode === "both";
+    const showKual = mode === "kual" || mode === "both";
+    copyModeTabs.forEach(function (t) {
+      t.setAttribute("aria-selected", String(t.dataset.copyMode === mode));
+    });
+    document.querySelectorAll("[data-map-group='lib']").forEach(function (el) {
+      el.classList.toggle("map-row--active", showLib && el.classList.contains("map-row"));
+      el.classList.toggle("map-row--dim", !showLib && el.classList.contains("map-row"));
+      el.classList.toggle("copy-arrow-item--dim", !showLib && el.classList.contains("copy-arrow-item"));
+    });
+    document.querySelectorAll("[data-map-group='kual']").forEach(function (el) {
+      el.classList.toggle("map-row--active", showKual && el.classList.contains("map-row"));
+      el.classList.toggle("map-row--dim", !showKual && el.classList.contains("map-row"));
+      el.classList.toggle("copy-arrow-item--dim", !showKual && el.classList.contains("copy-arrow-item"));
+    });
+  }
+
+  copyModeTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      applyCopyMode(tab.dataset.copyMode);
+    });
+  });
+  applyCopyMode("lib");
+
+  // Step 4: Symptom Diagnosis Pills
+  const SYMPTOM_ANSWERS = {
+    noicon: "<strong>原因：</strong>书库未刷新，或尚未启用 SH Integration / KPM。<br><strong>解法：</strong>拔线等 10 秒并检查书库筛选是否为「全部」；若点开变成一页代码，说明缺脚本支持，请改用 <strong>KUAL → 安泊阅读</strong> 或先装 Universal Hotfix。",
+    nolog: "<strong>原因：</strong><code>amber-reader/start.sh</code> 路径不对（99% 是套娃了）。<br><strong>解法：</strong>插回电脑看 <code>amber-reader</code> 里有没有生成 <code>amber.log</code>；若完全没有，点下方<strong>「错法 1：套娃了」</strong>对照修正。",
+    wrongabi: "<strong>原因：</strong>硬浮点 / 软浮点包选反了（日志里会写 <code>Missing ... kindlehf / kindlepw2</code>）。<br><strong>解法：</strong>直接重新下载 <strong>universal 通用版</strong> 解压并覆盖 <code>amber-reader</code> 文件夹即可。"
+  };
+
+  const symptomBtns = Array.from(document.querySelectorAll("[data-symptom]"));
+  const symptomAnswer = document.getElementById("symptomAnswer");
+  symptomBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const key = btn.dataset.symptom;
+      symptomBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      if (symptomAnswer && SYMPTOM_ANSWERS[key]) {
+        symptomAnswer.innerHTML = SYMPTOM_ANSWERS[key];
+      }
+    });
+  });
+
+  /* ===== 4. Right vs Wrong Interactive Visual Inspector ===== */
+  const INSPECTOR_CASES = {
+    ok: {
+      bad: false,
+      barTitle: "Kindle 根目录（正确示范）",
+      statusText: "正确示范",
+      badgeText: "装对了长这样",
+      title: "3 秒核对要点",
+      points: [
+        "<strong>1. 同层并列：</strong><code>amber-reader</code> 直接在 Kindle 根目录，与 <code>documents</code> 并列。",
+        "<strong>2. 不套娃：</strong>点开 <code>amber-reader</code> 第一眼就能看到 <code>start.sh</code> 与主程序。",
+        "<strong>3. 有入口：</strong><code>documents/AmberReader.sh</code> 或 <code>extensions/amber-reader/</code> 至少装了一个。"
+      ],
+      tree:
+        '<ul class="ftree__branch">' +
+          '<li><div class="ftree__row"><span class="ftree__name ftree__name--hi">amber-reader/</span><span class="ftree__note">必需 · 与 documents 同层</span></div>' +
+            '<ul class="ftree__branch ftree__branch--nested">' +
+              '<li class="ftree__row"><span class="ftree__name ftree__name--hi">start.sh</span><span class="ftree__note">打开直接可见</span></li>' +
+              '<li class="ftree__row"><span class="ftree__name ftree__name--hi">amber-reader-kindlehf</span><span class="ftree__note">约 10 MB 主程序（或 kindlepw2 / 都有）</span></li>' +
+              '<li class="ftree__row"><span class="ftree__name">native-input-* · icon.png · assets/</span></li>' +
+            '</ul>' +
+          '</li>' +
+          '<li><div class="ftree__row"><span class="ftree__name">documents/</span><span class="ftree__note">保留你原有的电子书</span></div>' +
+            '<ul class="ftree__branch ftree__branch--nested">' +
+              '<li class="ftree__row"><span class="ftree__name ftree__name--hi">AmberReader.sh</span><span class="ftree__note">书库直启入口（~5 KB）</span></li>' +
+            '</ul>' +
+          '</li>' +
+          '<li><div class="ftree__row"><span class="ftree__name">extensions/</span><span class="ftree__note">保留原有 KUAL 插件</span></div>' +
+            '<ul class="ftree__branch ftree__branch--nested">' +
+              '<li><div class="ftree__row"><span class="ftree__name ftree__name--hi">amber-reader/</span><span class="ftree__note">KUAL 入口（仅 2 个小文件）</span></div>' +
+                '<ul class="ftree__branch ftree__branch--nested">' +
+                  '<li class="ftree__row"><span class="ftree__name">config.xml · menu.json</span></li>' +
+                '</ul>' +
+              '</li>' +
+            '</ul>' +
+          '</li>' +
+        '</ul>'
+    },
+    nested: {
+      bad: true,
+      barTitle: "常见装错 1：文件夹套娃",
+      statusText: "错误示范",
+      badgeText: "最常见错误 · 点开闪退无日志",
+      title: "多套了一层目录，启动器找不到 start.sh",
+      points: [
+        "<strong>错在哪：</strong>把外框目录（如 <code>amber-reader-kindlehf/</code>）直接拷进了根目录，或者把 <code>amber-reader</code> 拖进了另一个 <code>amber-reader</code> 里。",
+        "<strong>怎么改：</strong>把里层含 <code>start.sh</code> 的 <code>amber-reader</code> 剪切出来，直接放到 Kindle 根目录，删掉多余的外壳文件夹。"
+      ],
+      tree:
+        '<ul class="ftree__branch">' +
+          '<li><div class="ftree__row"><span class="ftree__name ftree__name--bad">amber-reader-kindlehf/</span><span class="ftree__note">错：多了外框壳！</span></div>' +
+            '<ul class="ftree__branch ftree__branch--nested">' +
+              '<li class="ftree__row"><span class="ftree__name">amber-reader/start.sh</span></li>' +
+            '</ul>' +
+          '</li>' +
+          '<li><div class="ftree__row"><span class="ftree__name">amber-reader/</span></div>' +
+            '<ul class="ftree__branch ftree__branch--nested">' +
+              '<li><div class="ftree__row"><span class="ftree__name ftree__name--bad">amber-reader/</span><span class="ftree__note">错：套娃了一层！</span></div>' +
+                '<ul class="ftree__branch ftree__branch--nested">' +
+                  '<li class="ftree__row"><span class="ftree__name">start.sh</span></li>' +
+                '</ul>' +
+              '</li>' +
+            '</ul>' +
+          '</li>' +
+        '</ul>'
+    },
+    archive: {
+      bad: true,
+      barTitle: "常见装错 2：没解压完直接拷压缩包",
+      statusText: "错误示范",
+      badgeText: "书库和 KUAL 完全看不到图标",
+      title: "Kindle 不能直接运行 .tar.gz 或 .tar 文件",
+      points: [
+        "<strong>错在哪：</strong>直接拷了 <code>.tar.gz</code>，或 Windows 下只解压了一遍留下 <code>.tar</code> 文件。",
+        "<strong>怎么改：</strong>删掉压缩包，回到电脑上解压到直接看到 <code>amber-reader</code>、<code>documents</code>、<code>extensions</code> 三个文件夹后再拷贝。"
+      ],
+      tree:
+        '<ul class="ftree__branch">' +
+          '<li class="ftree__row"><span class="ftree__name ftree__name--bad">amber-reader-kindlehf.tar.gz</span><span class="ftree__note">错：压缩包没解压</span></li>' +
+          '<li class="ftree__row"><span class="ftree__name ftree__name--bad">amber-reader-kindlehf.tar</span><span class="ftree__note">错：只解了第一层</span></li>' +
+          '<li class="ftree__row"><span class="ftree__name">documents/</span></li>' +
+        '</ul>'
+    },
+    wrongdir: {
+      bad: true,
+      barTitle: "常见装错 3：把主程序误放进 extensions",
+      statusText: "错误示范",
+      badgeText: "KUAL 看得到菜单，点开立刻闪退",
+      title: "把 10 MB 的主程序和 KUAL 入口搞混了",
+      points: [
+        "<strong>错在哪：</strong>两个文件夹都叫 <code>amber-reader</code>，结果把装有 <code>start.sh</code> 的主程序放进了 <code>extensions/</code>，根目录里反而空着。",
+        "<strong>怎么改：</strong>10 MB 主程序放 <strong>Kindle 根目录/amber-reader/</strong>；<code>extensions/amber-reader/</code> 里只放 <code>config.xml</code> 与 <code>menu.json</code>。"
+      ],
+      tree:
+        '<ul class="ftree__branch">' +
+          '<li class="ftree__row"><span class="ftree__name ftree__name--bad">（根目录缺少 amber-reader/）</span></li>' +
+          '<li><div class="ftree__row"><span class="ftree__name">extensions/</span></div>' +
+            '<ul class="ftree__branch ftree__branch--nested">' +
+              '<li><div class="ftree__row"><span class="ftree__name ftree__name--bad">amber-reader/start.sh</span><span class="ftree__note">错：主程序放错地方了！</span></div></li>' +
+            '</ul>' +
+          '</li>' +
+        '</ul>'
+    }
+  };
+
+  const caseTabs = Array.from(document.querySelectorAll("[data-case]"));
+  const inspCard = document.getElementById("inspectorTreeCard");
+  const inspBarTitle = document.getElementById("inspectorBarTitle");
+  const inspStatus = document.getElementById("inspectorStatus");
+  const inspTree = document.getElementById("inspectorTreeBody");
+  const inspBadge = document.getElementById("inspectorExplainBadge");
+  const inspTitle = document.getElementById("inspectorExplainTitle");
+  const inspPoints = document.getElementById("inspectorExplainPoints");
+
+  function showCase(key) {
+    const c = INSPECTOR_CASES[key] || INSPECTOR_CASES.ok;
+    caseTabs.forEach(function (t) {
+      t.setAttribute("aria-selected", String(t.dataset.case === key));
+    });
+    if (inspCard) {
+      inspCard.classList.toggle("explorer-card--bad", c.bad);
+      inspCard.classList.toggle("explorer-card--ok", !c.bad);
+    }
+    if (inspBarTitle) inspBarTitle.textContent = c.barTitle;
+    if (inspStatus) {
+      inspStatus.textContent = c.statusText;
+      inspStatus.className = "explorer-status " + (c.bad ? "explorer-status--bad" : "explorer-status--ok");
+    }
+    if (inspTree) inspTree.innerHTML = c.tree;
+    if (inspBadge) {
+      inspBadge.textContent = c.badgeText;
+      inspBadge.className = "case-explain__badge " + (c.bad ? "case-explain__badge--bad" : "case-explain__badge--ok");
+    }
+    if (inspTitle) inspTitle.textContent = c.title;
+    if (inspPoints) {
+      inspPoints.innerHTML = c.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+    }
+  }
+
+  caseTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      showCase(tab.dataset.case);
+    });
+  });
+  showCase("ok");
 
   /* ===== 5. Local Folder Auto-Verifier (Zero-Upload, File System Access API) ===== */
   const verifyBtn = document.getElementById("autoVerifyBtn");
@@ -215,11 +435,7 @@
         : level === "warn"
         ? "verify-summary verify-summary--warn"
         : "verify-summary verify-summary--err";
-    const listHtml = items
-      .map(function (item) {
-        return "<li>" + item + "</li>";
-      })
-      .join("");
+    const listHtml = items.map(function (item) { return "<li>" + item + "</li>"; }).join("");
     verifyReport.innerHTML =
       '<div class="' + cls + '">' + escapeHtml(summaryText) + "</div>" +
       '<ul class="verify-list">' + listHtml + "</ul>";
@@ -229,7 +445,7 @@
   if (verifyBtn) {
     if (typeof window.showDirectoryPicker !== "function") {
       verifyBtn.disabled = true;
-      verifyBtn.textContent = "当前浏览器不支持文件夹直选（请用上方 5 项清单核对）";
+      verifyBtn.textContent = "当前浏览器不支持文件夹直选（对照左侧图示核对即可）";
     } else {
       verifyBtn.addEventListener("click", async function () {
         try {
@@ -237,25 +453,23 @@
           const findings = [];
           let errors = 0;
           let warnings = 0;
-
-          // Scan top-level names only (fast, never traverses all books in documents/)
-          const topNames = [];
-          for await (const entry of root.values()) {
-            topNames.push({ name: entry.name, kind: entry.kind });
-          }
-
           const badge = {
             ok: '<span class="verify-badge verify-badge--ok">通过</span>',
             warn: '<span class="verify-badge verify-badge--warn">提醒</span>',
             err: '<span class="verify-badge verify-badge--err">错误</span>'
           };
 
+          const topNames = [];
+          for await (const entry of root.values()) {
+            topNames.push({ name: entry.name, kind: entry.kind });
+          }
+
           const strayArchive = topNames.find(function (e) {
             return e.kind === "file" && /^amber-reader.*\.(tar\.gz|tgz|tar|zip)$/i.test(e.name);
           });
           if (strayArchive) {
             warnings += 1;
-            findings.push(badge.warn + "发现未清理的压缩包 <code>" + escapeHtml(strayArchive.name) + "</code>：Kindle 不能直接运行压缩包，请确认已完成解压。");
+            findings.push(badge.warn + "发现压缩包 <code>" + escapeHtml(strayArchive.name) + "</code>，请确认已解压。");
           }
 
           const wrapperDir = topNames.find(function (e) {
@@ -263,105 +477,83 @@
           });
           if (wrapperDir) {
             errors += 1;
-            findings.push(badge.err + "检测到外层包裹文件夹 <code>" + escapeHtml(wrapperDir.name) + "/</code>：这是解压多套的一层！请打开它，把里面的 <code>amber-reader</code> 等文件夹移出来放到 Kindle 根目录。");
+            findings.push(badge.err + "检测到外框目录 <code>" + escapeHtml(wrapperDir.name) + "/</code>，请把里面的 <code>amber-reader</code> 移到根目录。");
           }
 
-          // Check required amber-reader/
           const appDir = await getSubDir(root, "amber-reader");
           const pickedAppItself = !appDir && (await hasFile(root, "start.sh"));
-
           if (pickedAppItself) {
             warnings += 1;
-            findings.push(badge.warn + "你似乎直接选中了 <code>amber-reader</code> 文件夹本身；建议返回上一层选择整个 <strong>Kindle 根目录</strong>（包含 <code>documents</code> 的那一层）以一并核对启动入口。");
+            findings.push(badge.warn + "你选中了 <code>amber-reader</code> 本身，建议选上一层 Kindle 根目录以一并查入口。");
           }
 
           const targetAppDir = appDir || (pickedAppItself ? root : null);
           if (!targetAppDir) {
             errors += 1;
-            findings.push(badge.err + "未找到必需的 <code>amber-reader</code> 文件夹：请把解压出的整个 <code>amber-reader</code> 文件夹复制到 Kindle 根目录。");
+            findings.push(badge.err + "根目录缺少必需的 <code>amber-reader/</code> 文件夹。");
           } else {
             const hasStart = await hasFile(targetAppDir, "start.sh");
             const nestedApp = await getSubDir(targetAppDir, "amber-reader");
             if (!hasStart && nestedApp && (await hasFile(nestedApp, "start.sh"))) {
               errors += 1;
-              findings.push(badge.err + "检测到经典<strong>套娃错误</strong>（<code>amber-reader/amber-reader/start.sh</code>）！请把里层 <code>amber-reader</code> 中的所有文件上移一层。");
+              findings.push(badge.err + "检测到套娃（<code>amber-reader/amber-reader/start.sh</code>），请上移一层！");
             } else if (!hasStart) {
               errors += 1;
-              findings.push(badge.err + "<code>amber-reader/</code> 内缺少 <code>start.sh</code>，文件可能不完整，请重新解压拷贝。");
+              findings.push(badge.err + "<code>amber-reader/</code> 缺少 <code>start.sh</code>。");
             } else {
-              findings.push(badge.ok + "已找到核心启动脚本 <code>amber-reader/start.sh</code>（层级正确，没有套娃）。");
+              findings.push(badge.ok + "找到 <code>amber-reader/start.sh</code>（层级正确）。");
             }
 
             const hasHf = await hasFile(targetAppDir, "amber-reader-kindlehf");
             const hasPw2 = await hasFile(targetAppDir, "amber-reader-kindlepw2");
             if (hasHf && hasPw2) {
-              findings.push(badge.ok + "已检测到<strong>双架构通用版（universal）</strong>主程序，兼容所有越狱固件。");
+              findings.push(badge.ok + "已检测到<strong>通用版（universal）</strong>主程序。");
             } else if (hasHf) {
-              findings.push(badge.ok + "已检测到<strong>硬浮点版（kindlehf）</strong>主程序（适用于固件 <strong>5.16.3 及以上</strong>）。");
+              findings.push(badge.ok + "已检测到<strong>硬浮点版（kindlehf）</strong>（固件 ≥ 5.16.3）。");
             } else if (hasPw2) {
-              findings.push(badge.ok + "已检测到<strong>软浮点版（kindlepw2）</strong>主程序（适用于固件 <strong>5.16.3 以下</strong>）。");
+              findings.push(badge.ok + "已检测到<strong>软浮点版（kindlepw2）</strong>（固件 < 5.16.3）。");
             } else {
               errors += 1;
-              findings.push(badge.err + "未在 <code>amber-reader/</code> 内找到主程序 <code>amber-reader-kindlehf</code> 或 <code>amber-reader-kindlepw2</code>。");
-            }
-
-            const assetsDir = await getSubDir(targetAppDir, "assets");
-            const hasEmoji = assetsDir ? await hasFile(assetsDir, "AndroidEmoji.ttf") : false;
-            if (hasEmoji) {
-              findings.push(badge.ok + "资源文件完整（<code>amber-reader/assets/AndroidEmoji.ttf</code> 存在）。");
-            } else {
-              warnings += 1;
-              findings.push(badge.warn + "缺少 <code>amber-reader/assets/AndroidEmoji.ttf</code>，建议确认解压与拷贝完整。");
+              findings.push(badge.err + "缺少主程序 <code>amber-reader-kindlehf</code> 或 <code>kindlepw2</code>。");
             }
           }
 
-          // Check launch entrypoints when scanning Kindle root
           if (!pickedAppItself) {
             const docsDir = await getSubDir(root, "documents");
             const hasShEntry = docsDir ? await hasFile(docsDir, "AmberReader.sh") : false;
-
             const extDir = await getSubDir(root, "extensions");
             const kualDir = extDir ? await getSubDir(extDir, "amber-reader") : null;
-            const hasKualXml = kualDir ? await hasFile(kualDir, "config.xml") : false;
-            const hasKualMenu = kualDir ? await hasFile(kualDir, "menu.json") : false;
+            const hasKualEntry = kualDir && (await hasFile(kualDir, "config.xml")) && (await hasFile(kualDir, "menu.json"));
             const misplacedStart = kualDir ? await hasFile(kualDir, "start.sh") : false;
-            const hasKualEntry = hasKualXml && hasKualMenu;
 
             if (misplacedStart) {
               errors += 1;
-              findings.push(badge.err + "检测到 <code>extensions/amber-reader/</code> 里放了 <code>start.sh</code>！请勿把应用本体放进 <code>extensions</code>，那里只应有 <code>config.xml</code> 和 <code>menu.json</code>。");
+              findings.push(badge.err + "<code>extensions/amber-reader/</code> 误放了 <code>start.sh</code>，那里只应放 2 个小配置文件。");
             }
-
-            if (hasShEntry) {
-              findings.push(badge.ok + "已检测到<strong>书库直启入口</strong> <code>documents/AmberReader.sh</code>。");
-            }
-            if (hasKualEntry) {
-              findings.push(badge.ok + "已检测到<strong>KUAL 菜单入口</strong> <code>extensions/amber-reader/</code>（config.xml + menu.json）。");
-            }
+            if (hasShEntry) findings.push(badge.ok + "找到书库入口 <code>documents/AmberReader.sh</code>。");
+            if (hasKualEntry) findings.push(badge.ok + "找到 KUAL 入口 <code>extensions/amber-reader/</code>。");
             if (!hasShEntry && !hasKualEntry) {
               errors += 1;
-              findings.push(badge.err + "未找到任何启动入口：请至少拷贝 <code>documents/AmberReader.sh</code>（书库直启）或 <code>extensions/amber-reader/</code>（KUAL 启动）其中之一。");
+              findings.push(badge.err + "未找到启动入口：需至少拷贝 <code>documents/AmberReader.sh</code> 或 <code>extensions/amber-reader/</code>。");
             }
           }
 
           if (errors === 0 && warnings === 0) {
-            renderVerifyReport("ok", "检查全部通过！目录结构完全正确，可以安全弹出并拔线启动。", findings);
-            checkInputs.forEach(function (inp) { inp.checked = true; });
-            updateChecklist();
+            renderVerifyReport("ok", "体检通过！结构完全正确，可以安全拔线启动。", findings);
           } else if (errors === 0) {
-            renderVerifyReport("warn", "核心文件已到位，但有 " + warnings + " 项细节建议确认：", findings);
+            renderVerifyReport("warn", "核心文件到位，有 " + warnings + " 项提醒：", findings);
           } else {
-            renderVerifyReport("err", "发现 " + errors + " 处安装问题，请按下方提示修正后再拔线：", findings);
+            renderVerifyReport("err", "发现 " + errors + " 处错误，修正后再拔线：", findings);
           }
         } catch (err) {
           if (err && err.name === "AbortError") return;
-          renderVerifyReport("warn", "未能读取所选文件夹（MTP 虚拟存储无法被浏览器直接选取，请改用上方 5 项清单手动核对）。", []);
+          renderVerifyReport("warn", "无法读取所选目录（MTP 设备请直接对照左侧图示核对）。", []);
         }
       });
     }
   }
 
-  /* ===== 6. Render Latest Release Info & Changelog Teaser (Built-in + Live Sync) ===== */
+  /* ===== 6. Render Latest Release Info & Changelog Teaser ===== */
   function renderLatestRelease(releases) {
     if (!Array.isArray(releases) || releases.length === 0) return;
     const latest = releases[0];
@@ -384,7 +576,6 @@
       });
     }
 
-    // Update Homepage Changelog Teaser Card
     const teaserTag = document.getElementById("teaserTag");
     const teaserHeadline = document.getElementById("teaserHeadline");
     const teaserDate = document.getElementById("teaserDate");
@@ -394,12 +585,8 @@
 
     if (teaserTag) teaserTag.textContent = latest.tag;
     if (teaserHeadline) teaserHeadline.textContent = latest.headline || ("安泊阅读 " + latest.tag);
-    if (teaserDate) {
-      teaserDate.textContent = (latest.date || "") + (latest.build ? " · " + latest.build : "");
-    }
-    if (teaserCount) {
-      teaserCount.textContent = "查看完整更新日志（共 " + releases.length + " 个版本）→";
-    }
+    if (teaserDate) teaserDate.textContent = (latest.date || "") + (latest.build ? " · " + latest.build : "");
+    if (teaserCount) teaserCount.textContent = "查看完整更新日志（共 " + releases.length + " 个版本）→";
 
     if (teaserList && Array.isArray(latest.changes)) {
       teaserList.innerHTML = latest.changes
@@ -419,10 +606,9 @@
         .slice(0, 6)
         .map(function (rel, idx) {
           const cls = idx === 0 ? "version-pill version-pill--latest" : "version-pill";
-          const suffix = idx === 0 ? " 最新" : "";
           return (
             '<a class="' + cls + '" href="changelog.html#' + encodeURIComponent(rel.tag) + '">' +
-            escapeHtml(rel.tag) + suffix +
+            escapeHtml(rel.tag) + (idx === 0 ? " 最新" : "") +
             "</a>"
           );
         })
@@ -430,10 +616,7 @@
     }
   }
 
-  // Immediate offline render from built-in data
   renderLatestRelease(Data.BUILTIN_RELEASES);
-
-  // Silent live sync with GitHub Releases
   Data.syncReleases().then(function (result) {
     if (result && result.liveSynced && result.releases.length > 0) {
       renderLatestRelease(result.releases);

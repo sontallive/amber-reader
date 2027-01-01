@@ -56,6 +56,10 @@ body {
   scroll-margin-top: 84px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .nowrap {
   display: inline-block;
   white-space: nowrap;
