@@ -10,1065 +10,9 @@
 <meta property="og:image" content="https://sontallive.github.io/amber-reader/assets/promo/01-brand-hero.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<style>
-  :root {
-    --paper: #F5F0E7;
-    --paper-soft: #FAF7F1;
-    --paper-deep: #EAE2D4;
-    --ink: #191816;
-    --ink-soft: #4E483F;
-    --ink-muted: #7A7266;
-    --amber: #B87223;
-    --amber-deep: #965A16;
-    --amber-soft: #DFA04E;
-    --amber-tint: rgba(184, 114, 35, 0.10);
-    --line: rgba(25, 24, 22, 0.10);
-    --line-strong: rgba(25, 24, 22, 0.18);
-    --radius-lg: 22px;
-    --radius-md: 16px;
-    --radius-sm: 10px;
-    --shadow-sm: 0 8px 24px rgba(25, 21, 15, 0.05);
-    --shadow-md: 0 18px 46px rgba(25, 21, 15, 0.09);
-    --shadow-lg: 0 28px 72px rgba(25, 21, 15, 0.14);
-    --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-    --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-    --container: 1120px;
-  }
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    overflow-x: clip;
-  }
-
-  body {
-    background:
-      radial-gradient(1100px 760px at 82% 0%, rgba(217, 155, 78, 0.13), transparent 62%),
-      radial-gradient(880px 680px at 10% 14%, rgba(190, 146, 94, 0.09), transparent 58%),
-      var(--paper);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
-  }
-
-  [id] {
-    scroll-margin-top: 82px;
-  }
-
-  .nowrap {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  img {
-    max-width: 100%;
-    display: block;
-  }
-
-  .container {
-    width: 100%;
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* ===== Sticky Navbar ===== */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 60;
-    background: rgba(245, 240, 231, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav__inner {
-    height: 68px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-
-  .brand__mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: #171614;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(23, 22, 20, 0.16);
-  }
-
-  .brand__name {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    line-height: 1.15;
-  }
-
-  .brand__en {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-top: 1px;
-  }
-
-  .nav__links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .nav__links a {
-    padding: 8px 13px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-
-  .nav__links a:hover {
-    background: rgba(25, 24, 22, 0.06);
-    color: var(--ink);
-  }
-
-  .nav__actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  /* ===== Buttons ===== */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    white-space: nowrap;
-  }
-
-  .btn:active {
-    transform: translateY(1px);
-  }
-
-  .btn--primary {
-    background: var(--ink);
-    color: #F7F2E9;
-    box-shadow: 0 8px 20px rgba(25, 24, 22, 0.16);
-  }
-
-  .btn--primary:hover {
-    background: #2C2A26;
-    box-shadow: 0 12px 26px rgba(25, 24, 22, 0.22);
-  }
-
-  .btn--amber {
-    background: var(--amber);
-    color: #FFFBF4;
-    box-shadow: 0 8px 20px rgba(184, 114, 35, 0.24);
-  }
-
-  .btn--amber:hover {
-    background: var(--amber-deep);
-  }
-
-  .btn--ghost {
-    background: rgba(250, 247, 241, 0.85);
-    color: var(--ink);
-    border-color: var(--line-strong);
-  }
-
-  .btn--ghost:hover {
-    background: #FFFFFF;
-    border-color: rgba(25, 24, 22, 0.34);
-  }
-
-  .btn--sm {
-    min-height: 38px;
-    padding: 0 16px;
-    font-size: 13px;
-  }
-
-  /* ===== Hero ===== */
-  .hero {
-    padding: 64px 0 44px;
-    text-align: center;
-  }
-
-  .hero__pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 16px;
-    border-radius: 999px;
-    background: rgba(250, 247, 241, 0.92);
-    border: 1px solid var(--line-strong);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin-bottom: 24px;
-    box-shadow: 0 4px 14px rgba(25, 21, 15, 0.04);
-  }
-
-  .hero__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--amber);
-  }
-
-  .hero__title {
-    font-family: var(--font-serif);
-    font-size: clamp(38px, 6.2vw, 66px);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    margin-bottom: 18px;
-  }
-
-  .hero__title em {
-    font-style: normal;
-    color: var(--amber);
-  }
-
-  .hero__lead {
-    max-width: 680px;
-    margin: 0 auto 30px;
-    font-size: clamp(16px, 2vw, 19px);
-    line-height: 1.78;
-    color: var(--ink-soft);
-  }
-
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  .hero__meta {
-    font-size: 13px;
-    color: var(--ink-muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 10px;
-  }
-
-  .hero__meta span {
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgba(25, 24, 22, 0.045);
-  }
-
-  /* ===== Interactive Gallery Showcase ===== */
-  .showcase {
-    padding: 16px 0 80px;
-  }
-
-  .showcase__stage {
-    position: relative;
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    padding: 14px;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .showcase__viewport {
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #EDE5D7;
-    aspect-ratio: 4 / 3;
-    cursor: zoom-in;
-  }
-
-  .showcase__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: opacity 0.22s ease;
-  }
-
-  .showcase__zoom-hint {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 13px;
-    border-radius: 999px;
-    background: rgba(25, 24, 22, 0.72);
-    backdrop-filter: blur(8px);
-    color: #F5F0E7;
-    font-size: 12px;
-    font-weight: 500;
-    pointer-events: none;
-  }
-
-  .showcase__tabs {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .showcase__tab {
-    appearance: none;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.65);
-    border-radius: 12px;
-    padding: 10px 8px;
-    cursor: pointer;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
-  }
-
-  .showcase__tab:hover {
-    border-color: var(--line-strong);
-    background: #FFFFFF;
-  }
-
-  .showcase__tab[aria-selected="true"] {
-    border-color: var(--ink);
-    background: #FFFFFF;
-    box-shadow: 0 6px 18px rgba(25, 21, 15, 0.08);
-  }
-
-  .showcase__thumb {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 7px;
-    overflow: hidden;
-    background: #E8E0D2;
-  }
-
-  .showcase__thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .showcase__tab-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.25;
-    padding: 0 2px;
-  }
-
-  .showcase__tab-num {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--amber);
-    margin-right: 4px;
-  }
-
-  /* ===== Sections Shared ===== */
-  .section {
-    padding: 76px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .section__head {
-    max-width: 780px;
-    margin-bottom: 42px;
-  }
-
-  .section__head--center {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 12px;
-  }
-
-  .eyebrow::before {
-    content: "";
-    width: 22px;
-    height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-  }
-
-  .section__title {
-    font-family: var(--font-serif);
-    font-size: clamp(26px, 3.6vw, 38px);
-    font-weight: 700;
-    line-height: 1.24;
-    color: var(--ink);
-    margin-bottom: 12px;
-    text-wrap: balance;
-  }
-
-  .section__desc {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--ink-soft);
-  }
-
-  /* ===== Features 2x3 Grid ===== */
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-
-  .card {
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    padding: 26px 24px 28px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .card__icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    background: var(--amber-tint);
-    color: var(--amber);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 4px;
-  }
-
-  .card__title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-
-  .card__text {
-    font-size: 14.5px;
-    line-height: 1.72;
-    color: var(--ink-soft);
-  }
-
-  .card__tags {
-    margin-top: auto;
-    padding-top: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tag {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(25, 24, 22, 0.05);
-    color: var(--ink-soft);
-  }
-
-  /* ===== Download Center ===== */
-  .download-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 24px;
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    margin-bottom: 22px;
-  }
-
-  .download-banner__info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 18px;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-
-  .version-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #F7F2E9;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .download-banner__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--amber);
-  }
-
-  .download-banner__links a:hover {
-    text-decoration: underline;
-  }
-
-  .pkg-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-
-  .pkg {
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    padding: 26px 24px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .pkg--featured {
-    border-color: var(--ink);
-    border-width: 1.5px;
-    background: #FFFDF9;
-    box-shadow: var(--shadow-md);
-  }
-
-  .pkg__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .pkg__badge {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--amber-tint);
-    color: var(--amber-deep);
-  }
-
-  .pkg--featured .pkg__badge {
-    background: var(--ink);
-    color: #F7F2E9;
-  }
-
-  .pkg__size {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--ink-muted);
-  }
-
-  .pkg__title {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .pkg__file {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    background: rgba(25, 24, 22, 0.045);
-    padding: 6px 10px;
-    border-radius: 8px;
-    word-break: break-all;
-  }
-
-  .pkg__desc {
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    flex: 1;
-  }
-
-  .pkg__btn {
-    width: 100%;
-    margin-top: 6px;
-  }
-
-  .prereq-note {
-    margin-top: 20px;
-    padding: 16px 20px;
-    border-radius: var(--radius-sm);
-    background: rgba(184, 114, 35, 0.08);
-    border: 1px solid rgba(184, 114, 35, 0.24);
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  .prereq-note strong {
-    color: var(--ink);
-  }
-
-  /* ===== Installation Steps ===== */
-  .install-layout {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 28px;
-    align-items: start;
-  }
-
-  .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .step {
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    padding: 20px 22px;
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 16px;
-  }
-
-  .step__num {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--ink);
-    color: #F7F2E9;
-    font-family: var(--font-serif);
-    font-size: 16px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .step__title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 6px;
-  }
-
-  .step__body {
-    font-size: 14.5px;
-    line-height: 1.72;
-    color: var(--ink-soft);
-  }
-
-  .step__body code {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    background: rgba(25, 24, 22, 0.06);
-    padding: 2px 6px;
-    border-radius: 5px;
-    color: var(--ink);
-    word-break: break-all;
-  }
-
-  .tree-card {
-    background: #1A1917;
-    color: #EBE4D8;
-    border-radius: var(--radius-md);
-    padding: 24px;
-    box-shadow: var(--shadow-md);
-  }
-
-  .tree-card__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--amber-soft);
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 248, 236, 0.12);
-  }
-
-  .tree-card pre {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.75;
-    overflow-x: auto;
-    color: #ECE5D8;
-  }
-
-  .tree-card .muted {
-    color: #968E82;
-  }
-
-  .tree-card .hi {
-    color: #E7AE62;
-    font-weight: 600;
-  }
-
-  .warn-box {
-    margin-top: 16px;
-    padding: 16px 18px;
-    border-radius: var(--radius-sm);
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-left: 3px solid var(--amber);
-    font-size: 13.5px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  .warn-box strong {
-    color: var(--ink);
-  }
-
-  /* ===== Directory Quick Table ===== */
-  .dir-table-wrap {
-    margin-top: 28px;
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    overflow-x: auto;
-  }
-
-  .dir-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-    text-align: left;
-  }
-
-  .dir-table th, .dir-table td {
-    padding: 13px 18px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-
-  .dir-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .dir-table th {
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
-    background: rgba(25, 24, 22, 0.03);
-  }
-
-  .dir-table code {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ink);
-    background: rgba(25, 24, 22, 0.055);
-    padding: 2px 6px;
-    border-radius: 5px;
-    white-space: nowrap;
-  }
-
-  /* ===== FAQ Accordion ===== */
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 860px;
-    margin: 0 auto;
-  }
-
-  .faq-item {
-    background: var(--paper-soft);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-  }
-
-  .faq-item summary {
-    list-style: none;
-    cursor: pointer;
-    min-height: 58px;
-    padding: 16px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-item summary::after {
-    content: "+";
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--amber);
-    line-height: 1;
-    flex-shrink: 0;
-    transition: transform 0.16s ease;
-  }
-
-  .faq-item[open] summary::after {
-    transform: rotate(45deg);
-  }
-
-  .faq-item__body {
-    padding: 0 22px 20px;
-    font-size: 14.5px;
-    line-height: 1.78;
-    color: var(--ink-soft);
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-  }
-
-  .faq-item__body code {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    background: rgba(25, 24, 22, 0.06);
-    padding: 2px 6px;
-    border-radius: 5px;
-    color: var(--ink);
-  }
-
-  .faq-item__body a {
-    color: var(--amber);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  /* ===== Footer ===== */
-  .footer {
-    border-top: 1px solid var(--line-strong);
-    background: rgba(234, 226, 212, 0.45);
-    padding: 52px 0 60px;
-  }
-
-  .footer__top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 28px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-
-  .footer__links a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-  }
-
-  .footer__legal {
-    padding-top: 24px;
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--ink-muted);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  /* ===== Lightbox ===== */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgba(16, 15, 13, 0.92);
-    backdrop-filter: blur(10px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-
-  .lightbox.is-open {
-    display: flex;
-  }
-
-  .lightbox__inner {
-    position: relative;
-    max-width: 1200px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .lightbox__img {
-    max-height: 82vh;
-    width: auto;
-    border-radius: 12px;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-  }
-
-  .lightbox__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    max-width: 960px;
-    color: #EBE4D8;
-    font-size: 14px;
-    gap: 12px;
-  }
-
-  .lightbox__btns {
-    display: flex;
-    gap: 8px;
-  }
-
-  .lightbox__btn {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(255, 255, 255, 0.08);
-    color: #F5F0E7;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .lightbox__btn:hover {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  /* ===== Responsive Breakpoints (R-005) ===== */
-  @media (max-width: 980px) {
-    .features-grid,
-    .pkg-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .install-layout {
-      grid-template-columns: 1fr;
-    }
-    .showcase__tabs {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  @media (max-width: 780px) {
-    .nav__links {
-      display: none;
-    }
-    .hero {
-      padding: 44px 0 32px;
-    }
-    .section {
-      padding: 56px 0;
-    }
-    .features-grid,
-    .pkg-grid {
-      grid-template-columns: 1fr;
-    }
-    .showcase__stage {
-      padding: 10px;
-    }
-    .showcase__tabs {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .showcase__tab {
-      padding: 7px 6px;
-    }
-    .showcase__tab-label {
-      font-size: 12px;
-    }
-    .step {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .container {
-      padding: 0 16px;
-    }
-    .nav__inner {
-      height: 60px;
-    }
-    .btn--hide-mobile {
-      display: none;
-    }
-  }
-
-  @media (max-width: 420px) {
-    .showcase__tabs {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .hero__cta .btn {
-      width: 100%;
-    }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/install.css">
 </head>
 <body>
 
@@ -1087,8 +31,8 @@
         </svg>
       </span>
       <span>
-        <span class="brand__name" style="display:block;">安泊阅读</span>
-        <span class="brand__en" style="display:block;">Amber Reader</span>
+        <span class="brand__name">安泊阅读</span>
+        <span class="brand__en">Amber Reader</span>
       </span>
     </a>
 
@@ -1097,6 +41,7 @@
       <a href="#features">产品特点</a>
       <a href="#download">立即下载</a>
       <a href="#install">安装教程</a>
+      <a href="changelog.html">更新日志</a>
       <a href="#faq">常见问题</a>
     </nav>
 
@@ -1106,7 +51,21 @@
         GitHub
       </a>
       <a class="btn btn--primary btn--sm" href="#download">免费下载</a>
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navMobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
     </div>
+  </div>
+
+  <div class="nav__mobile" id="navMobile">
+    <nav class="nav__mobile-links" aria-label="移动端导航">
+      <a href="#showcase">实机界面</a>
+      <a href="#features">产品特点</a>
+      <a href="#download">立即下载</a>
+      <a href="#install">小白安装教程</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="#faq">常见问题</a>
+    </nav>
   </div>
 </header>
 
@@ -1115,12 +74,13 @@
   <!-- ===== Hero ===== -->
   <section class="hero">
     <div class="container">
-      <div class="hero__pill">
+      <a class="hero__pill" href="changelog.html">
         <span class="hero__dot"></span>
         <span>专为越狱 Kindle 原生打造</span>
         <span>·</span>
-        <span data-release-tag>v0.1.1</span>
-      </div>
+        <span data-release-tag>v0.1.4</span>
+        <span class="hero__pill-arrow">查看更新日志 →</span>
+      </a>
 
       <h1 class="hero__title"><span class="nowrap">心安一隅，</span><span class="nowrap">静静<em>读书</em>。</span></h1>
       <p class="hero__lead">
@@ -1132,8 +92,8 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           立即下载安装包
         </a>
-        <a class="btn btn--ghost" href="#install">四步安装教程</a>
-        <a class="btn btn--ghost" href="https://github.com/sontallive/amber-reader/issues" target="_blank" rel="noopener">反馈与建议</a>
+        <a class="btn btn--ghost" href="#install">保姆级安装教程与自检</a>
+        <a class="btn btn--ghost" href="changelog.html">版本更新日志</a>
       </div>
 
       <div class="hero__meta">
@@ -1202,7 +162,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
           <h3 class="card__title">全格式本地精排与自定义字体</h3>
-          <p class="card__text">原生支持 TXT 与无 DRM 的 EPUB 2/3、MOBI、AZW3、AZW，自动扫描原生 <code>documents/</code> 目录。支持嵌入字体、本地 TTF/OTF 分角色配置（衬线/楷体/中西文分字体）、四边独立留白与 16 阶棉纸/宣纸/自定义背景。</p>
+          <p class="card__text">原生支持 TXT 与无 DRM 的 EPUB 2/3、MOBI、AZW3、AZW，自动扫描原生 <code>documents/</code> 目录。支持嵌入字体、本地 TTF/OTF 分角色配置、9 档段落间距、四边独立留白与 5%–100% 精细调节的 16 阶纸纹/自定义背景。</p>
           <div class="card__tags">
             <span class="tag">TXT / EPUB / AZW3</span>
             <span class="tag">四边独立边距</span>
@@ -1241,10 +201,10 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/></svg>
           </div>
           <h3 class="card__title">兼容 Legado 书源与离线追更</h3>
-          <p class="card__text">支持单书源、书源数组、本地 JS 书源与订阅链接导入；内置全源并发搜书、发现页浏览、书架追更、智能换源、后台批量下载缓存以及 Legado 格式正文净化规则。</p>
+          <p class="card__text">支持单书源、书源数组、本地 JS 书源与订阅链接导入；内置全源并发搜书、发现页浏览、书架追更、智能换源、章节插图渲染缓存、后台批量下载以及正文净化规则。</p>
           <div class="card__tags">
             <span class="tag">声明式 + JS 书源</span>
-            <span class="tag">批量下载</span>
+            <span class="tag">章节插图</span>
             <span class="tag">正文净化</span>
           </div>
         </article>
@@ -1253,12 +213,12 @@
           <div class="card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>
           </div>
-          <h3 class="card__title">书库插件与手机扫码网页管理</h3>
-          <p class="card__text">原生内置 Z-Library、OPDS（Kavita / Calibre / Komga）与 WebDAV 书库插件，一键直下至 Kindle 本地书库；支持局域网手机扫码打开网页管理端，告别繁琐数据线维护书源与背景图。</p>
+          <h3 class="card__title">书库插件与手机扫码无线传书</h3>
+          <p class="card__text">原生内置 Z-Library、OPDS（Kavita / Calibre / Komga）与 WebDAV 书库插件，一键直下至 Kindle 书库；手机扫码即可打开局域网网页管理端，无线传书、管书源、传背景一步到位。</p>
           <div class="card__tags">
+            <span class="tag">网页无线传书</span>
             <span class="tag">Z-Library / OPDS</span>
             <span class="tag">WebDAV 进度同步</span>
-            <span class="tag">手机扫码管理</span>
           </div>
         </article>
 
@@ -1284,47 +244,75 @@
       <div class="section__head">
         <div class="eyebrow">获取安装包</div>
         <h2 class="section__title">按 Kindle 固件三选一，下载即可安装。</h2>
-        <p class="section__desc">安装包均由 GitHub Releases 官方分发，不含源码。后续升级可直接在应用内「设置 → 关于安泊阅读」一键在线更新。</p>
+        <p class="section__desc">安装包均由 GitHub Releases 官方分发，不含源码。首次安装完成后，后续新版本可直接在 Kindle 内「设置 → 关于安泊阅读」一键在线升级。</p>
       </div>
 
       <div class="download-banner">
         <div class="download-banner__info">
-          <span class="version-badge" data-release-tag>v0.1.1</span>
-          <span id="releaseDate">最新版 · 官方发布包</span>
+          <span class="version-badge" data-release-tag>v0.1.4</span>
+          <span id="releaseDate">发布日期：2027-01-01 · build 5 · GitHub 官方发布包</span>
         </div>
         <div class="download-banner__links">
-          <a id="releaseNotesLink" href="https://github.com/sontallive/amber-reader/releases/latest" target="_blank" rel="noopener">查看更新日志 ↗</a>
+          <a href="changelog.html">查看完整更新日志 →</a>
           <a href="https://github.com/sontallive/amber-reader/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256 校验值 ↗</a>
         </div>
       </div>
 
+      <!-- 3-Second Package Picker -->
+      <div class="picker-box" aria-label="选包小助手">
+        <div class="picker-box__head">
+          <div class="picker-box__title">不知道选哪一个？点一下你的 Kindle 固件版本</div>
+          <div class="picker-box__how">
+            怎么看固件版本：Kindle 主界面右上角 <strong>⋮ → 设置 → ⋮ → 设备信息</strong>
+          </div>
+        </div>
+        <div class="picker-options" role="group" aria-label="选择固件范围">
+          <button type="button" class="picker-opt" data-pick-fw="kindlehf" aria-pressed="true">
+            <span>固件 5.16.3 及以上</span>
+            <small>如 KPW5 / KPW6 / KPW7、Oasis 3 新固件、Scribe 等</small>
+          </button>
+          <button type="button" class="picker-opt" data-pick-fw="universal" aria-pressed="false">
+            <span>不确定 / 懒得查固件</span>
+            <small>通吃所有越狱固件，装好后自动识别不踩坑</small>
+          </button>
+          <button type="button" class="picker-opt" data-pick-fw="kindlepw2" aria-pressed="false">
+            <span>固件 5.16.3 以下</span>
+            <small>早期老款软浮点越狱 Kindle 设备</small>
+          </button>
+        </div>
+        <div class="picker-result">
+          <span id="pickerResultText">推荐下载 <strong>硬浮点版（amber-reader-kindlehf.tar.gz）</strong>：专为固件 5.16.3 及以上 Kindle 打造，体积更轻巧（约 9.9 MB）。</span>
+          <a href="#install" style="font-weight:700;color:var(--amber-deep);white-space:nowrap;">下完看安装教程 ↓</a>
+        </div>
+      </div>
+
       <div class="pkg-grid">
-        <article class="pkg pkg--featured">
+        <article class="pkg pkg--highlighted" data-pkg-card="kindlehf">
           <div class="pkg__top">
             <span class="pkg__badge">推荐 · 新固件首选</span>
-            <span class="pkg__size" data-size="amber-reader-kindlehf.tar.gz">约 10 MB</span>
+            <span class="pkg__size" data-size="amber-reader-kindlehf.tar.gz">9.9 MB</span>
           </div>
           <h3 class="pkg__title">硬浮点版（kindlehf）</h3>
           <div class="pkg__file">amber-reader-kindlehf.tar.gz</div>
-          <p class="pkg__desc">适用于固件 <strong>5.16.3 及以上</strong> 的硬浮点越狱机型，如 KPW5 / KPW6 / KPW7、Oasis 3 新固件、Scribe 等。体积更小巧。</p>
+          <p class="pkg__desc">适用于固件 <strong>5.16.3 及以上</strong> 的硬浮点越狱机型，如 KPW5 / KPW6 / KPW7、Oasis 3 新固件、Scribe 等。体积小巧，启动即用。</p>
           <a class="btn btn--primary pkg__btn" href="https://github.com/sontallive/amber-reader/releases/latest/download/amber-reader-kindlehf.tar.gz">下载 kindlehf 版</a>
         </article>
 
-        <article class="pkg">
+        <article class="pkg" data-pkg-card="universal">
           <div class="pkg__top">
             <span class="pkg__badge">不确定版本选这个</span>
-            <span class="pkg__size" data-size="amber-reader-universal.tar.gz">约 19 MB</span>
+            <span class="pkg__size" data-size="amber-reader-universal.tar.gz">19.4 MB</span>
           </div>
           <h3 class="pkg__title">双架构通用版（universal）</h3>
           <div class="pkg__file">amber-reader-universal.tar.gz</div>
-          <p class="pkg__desc">同时内置软浮点与硬浮点双版本，启动器会自动识别当前 Kindle 系统架构。如果不清楚自己的固件版本，直接下载通用版即可。</p>
+          <p class="pkg__desc">同时内置软浮点与硬浮点双版本，启动时自动识别你的 Kindle 系统。如果不清楚固件版本号，直接下载通用版最省心。</p>
           <a class="btn btn--amber pkg__btn" href="https://github.com/sontallive/amber-reader/releases/latest/download/amber-reader-universal.tar.gz">下载 universal 通用版</a>
         </article>
 
-        <article class="pkg">
+        <article class="pkg" data-pkg-card="kindlepw2">
           <div class="pkg__top">
             <span class="pkg__badge">早期旧固件</span>
-            <span class="pkg__size" data-size="amber-reader-kindlepw2.tar.gz">约 10 MB</span>
+            <span class="pkg__size" data-size="amber-reader-kindlepw2.tar.gz">9.9 MB</span>
           </div>
           <h3 class="pkg__title">软浮点版（kindlepw2）</h3>
           <div class="pkg__file">amber-reader-kindlepw2.tar.gz</div>
@@ -1334,95 +322,393 @@
       </div>
 
       <div class="prereq-note">
-        <strong>使用前提：</strong>Kindle 需已完成越狱（如 WinterBreak / LanguageBreak / AdBreak / xjb 等），并具备 <strong>Universal Hotfix（SH Integration）/ KPM</strong>（书库直接启动）或 <strong>KUAL</strong> 中的任意一种启动环境。Release 页面上的 <code>update.json</code> 与 <code>amber-update-*.zip</code> 仅供应用内自动更新使用，手动安装无需下载。
+        <strong>安装前确认两件事：</strong>
+        ① Kindle 需已完成越狱（如 WinterBreak / LanguageBreak / AdBreak / xjb 等），并具备 <strong>Universal Hotfix（开启 SH Integration）或 KPM</strong>（书库直启），或 <strong>KUAL</strong>（插件菜单启动）中的任意一种；
+        ② <strong>别下错文件</strong>：手动安装只需要下载上面三选一的 <code>.tar.gz</code> 安装包；GitHub 发布页里附带的 <code>update.json</code> 与 <code>amber-update-*.zip</code> 仅供机内在线自动更新使用，首次安装无需下载。
       </div>
     </div>
   </section>
 
-  <!-- ===== Installation Guide ===== -->
+  <!-- ===== Beginner-Friendly Installation Guide & Self-Check ===== -->
   <section class="section" id="install">
     <div class="container">
       <div class="section__head">
-        <div class="eyebrow">安装教程</div>
-        <h2 class="section__title">解压、拷入、启动，四步完成上手。</h2>
-        <p class="section__desc">应用本体与可选入口清晰分离，不修改系统分区，卸载也只需删掉对应目录。</p>
+        <div class="eyebrow">小白安装教程与自检</div>
+        <h2 class="section__title">五步装好并亲自核对，不靠猜、不套娃。</h2>
+        <p class="section__desc">全程只需普通文件拷贝，不改动 Kindle 系统分区。每一步都附带「做对了长什么样」的确认标准，拔线前就能 100% 确认自己有没有装对。</p>
       </div>
 
-      <div class="install-layout">
-        <div class="steps">
-          <div class="step">
-            <div class="step__num">1</div>
+      <div class="install-flow">
+
+        <!-- Step 1 -->
+        <article class="install-step">
+          <div class="install-step__header">
+            <div class="step-badge">1</div>
             <div>
-              <h3 class="step__title">完整解压 .tar.gz 安装包</h3>
-              <p class="step__body">在电脑上用 7-Zip / Bandizip / 系统归档工具完整解压（不要把压缩包直接放进 Kindle）。解压后可见 <code>amber-reader/</code>、<code>extensions/amber-reader/</code> 与 <code>documents/AmberReader.sh</code>。</p>
+              <div class="install-step__kicker">第一步 · 电脑上解压</div>
+              <h3 class="install-step__title">把下载好的 .tar.gz 压缩包彻底解压（注意 Windows 要解两次）</h3>
             </div>
           </div>
 
-          <div class="step">
-            <div class="step__num">2</div>
+          <div class="install-step__body">
+            <p><strong>不要</strong>把下载得到的 <code>.tar.gz</code> 压缩包直接拷进 Kindle，必须先在电脑上彻底解压：</p>
+
+            <div data-tab-group>
+              <div class="seg-tabs" role="tablist" aria-label="选择电脑系统解压方式">
+                <button type="button" class="seg-tab" role="tab" aria-selected="true" data-tab="win-unzip">Windows 电脑</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-tab="mac-unzip">macOS 苹果电脑</button>
+              </div>
+              <div class="seg-panel" role="tabpanel" data-panel="win-unzip">
+                <p><strong>Windows 11 自带解压</strong>：右键安装包 →「全部解压缩」通常可一步解完。</p>
+                <p><strong>7-Zip / WinRAR / Bandizip</strong>：<code>.tar.gz</code> 是<strong>两层压缩包</strong>，第一次解压往往只得到一个 <code>.tar</code> 文件——<strong>请把得到的 <code>.tar</code> 文件再右键解压一次</strong>！</p>
+              </div>
+              <div class="seg-panel" role="tabpanel" data-panel="mac-unzip" hidden>
+                <p>在访达（Finder）中直接<strong>双击</strong>下载好的 <code>.tar.gz</code> 文件，系统自带「归档实用工具」会自动解出最终文件夹。</p>
+              </div>
+            </div>
+
+            <div class="callout callout--ok">
+              <strong>✓ 怎么确认解压彻底了？</strong><br>
+              打开解压出来的目录，里面应该直接并排看到 <strong>3 个文件夹</strong>：<code>amber-reader</code>、<code>documents</code>、<code>extensions</code>。<br>
+              如果解压工具帮你多套了一个外框文件夹（比如 <code>amber-reader-kindlehf</code>），请<strong>双击进入这个外框文件夹里面</strong>，再操作里面的这 3 个文件夹，不要把外框文件夹直接拷进 Kindle！
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="install-step">
+          <div class="install-step__header">
+            <div class="step-badge">2</div>
             <div>
-              <h3 class="step__title">连接 Kindle 并拷贝应用本体（必需）</h3>
-              <p class="step__body">USB 机型直接打开 <code>Kindle</code> 盘符，MTP 机型（如 KPW6 / KPW7）打开 <code>此电脑 → Kindle → Internal Storage</code>（macOS 可用 OpenMTP）。将整个 <code>amber-reader</code> 文件夹复制到根目录 → <code>/mnt/us/amber-reader/</code>。</p>
+              <div class="install-step__kicker">第二步 · 找到 Kindle 根目录</div>
+              <h3 class="install-step__title">用数据线连接电脑，打开「Kindle 根目录」</h3>
             </div>
           </div>
 
-          <div class="step">
-            <div class="step__num">3</div>
+          <div class="install-step__body">
+            <p>使用<strong>支持数据传输的数据线</strong>将 Kindle 连接到电脑（仅充电线不会弹出设备），按你的电脑和机型打开 <strong>Kindle 根目录</strong>：</p>
+
+            <div data-tab-group>
+              <div class="seg-tabs" role="tablist" aria-label="选择电脑与 Kindle 连接方式">
+                <button type="button" class="seg-tab" role="tab" aria-selected="true" data-tab="win-usb">Windows · 老款 U 盘机型</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-tab="win-mtp">Windows · 12 代新款 MTP</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-tab="mac-usb">macOS · 老款 U 盘机型</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-tab="mac-mtp">macOS · 12 代新款 MTP</button>
+              </div>
+
+              <div class="seg-panel" role="tabpanel" data-panel="win-usb">
+                <p>适用机型：KPW3 / KPW4 / KPW5、Oasis 2/3、旧款入门版等。</p>
+                <p>打开<strong>「此电脑」</strong> → 双击新出现的 <strong><code>Kindle</code> 盘符</strong>。<strong>点进去第一眼看到的这一层，就是「Kindle 根目录」</strong>。</p>
+              </div>
+
+              <div class="seg-panel" role="tabpanel" data-panel="win-mtp" hidden>
+                <p>适用机型：KPW6 / KPW7（12 代）、Colorsoft、Kindle 2024、部分 Scribe 等。</p>
+                <p>打开<strong>「此电脑」</strong> → 双击 <strong><code>Kindle</code></strong> → 再双击 <strong><code>Internal Storage</code>（内部存储）</strong>。<strong>点进去第一眼看到的这一层，就是「Kindle 根目录」</strong>。</p>
+              </div>
+
+              <div class="seg-panel" role="tabpanel" data-panel="mac-usb" hidden>
+                <p>适用机型：KPW3 / KPW4 / KPW5、Oasis 2/3 等 USB 存储机型。</p>
+                <p>打开<strong>访达（Finder）</strong>，在左侧边栏点击 <strong><code>Kindle</code></strong>，右侧窗口最顶层就是 <strong>「Kindle 根目录」</strong>。</p>
+              </div>
+
+              <div class="seg-panel" role="tabpanel" data-panel="mac-mtp" hidden>
+                <p>适用机型：KPW6 / KPW7（12 代）、Colorsoft、Kindle 2024 等 MTP 机型。</p>
+                <p>macOS 访达无法直接识别 MTP，请先下载免费工具 <a href="https://openmtp.ganeshrvel.com/" target="_blank" rel="noopener" style="color:var(--amber-deep);font-weight:700;text-decoration:underline;">OpenMTP ↗</a> 连接 Kindle；打开后右侧面板最顶层就是 <strong>「Kindle 根目录」</strong>。</p>
+              </div>
+            </div>
+
+            <div class="callout callout--ok">
+              <strong>✓ 一眼认出「Kindle 根目录」：</strong>里面原本就躺着 <code>documents</code> 文件夹（你平时存电子书的地方）；如果装过 KUAL，还能直接看到 <code>extensions</code> 文件夹。下文所有路径均以这层为起点。
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="install-step">
+          <div class="install-step__header">
+            <div class="step-badge">3</div>
             <div>
-              <h3 class="step__title">按需添加书库或 KUAL 启动入口</h3>
-              <p class="step__body"><strong>书库直启（推荐）</strong>：将 <code>AmberReader.sh</code> 复制进 Kindle 原有的 <code>documents/</code> 目录。<br><strong>KUAL 启动</strong>：将 <code>extensions/amber-reader/</code> 子文件夹复制进 Kindle 原有的 <code>extensions/</code> 目录。</p>
+              <div class="install-step__kicker">第三步 · 拷贝文件</div>
+              <h3 class="install-step__title">拷贝「1 个必拷本体 + 至少 1 个启动入口」</h3>
             </div>
           </div>
 
-          <div class="step">
-            <div class="step__num">4</div>
+          <div class="install-step__body">
+            <div class="copy-grid">
+              <div class="copy-card copy-card--required">
+                <div class="copy-card__head">
+                  <h4 class="copy-card__title">① 拷贝应用本体</h4>
+                  <span class="pill-tag pill-tag--must">必须拷贝</span>
+                </div>
+                <p>把解压出的整个 <code>amber-reader</code> 文件夹，直接复制粘贴到 <strong>Kindle 根目录</strong>，让它和原有的 <code>documents</code> 并列在同一层。</p>
+                <div class="path-arrow">
+                  <span>解压后的 <code>amber-reader</code> 文件夹</span>
+                  <span class="path-arrow__sep">→</span>
+                  <span><strong>Kindle 根目录</strong></span>
+                </div>
+                <p style="font-size:13px;color:var(--ink-muted);">拷完立刻双击点进 Kindle 里的 <code>amber-reader</code> 看一眼：里面必须<strong>直接</strong>看到 <code>start.sh</code>，不能又套一层 <code>amber-reader</code>！</p>
+              </div>
+
+              <div class="copy-card">
+                <div class="copy-card__head">
+                  <h4 class="copy-card__title">② 拷贝启动入口</h4>
+                  <span class="pill-tag pill-tag--opt">二选一 · 也可全装</span>
+                </div>
+                <p><strong>方式 A · 书库直接点图标启动（推荐）</strong><br>
+                  <em>适合已装 Universal Hotfix（SH Integration）或 KPM</em><br>
+                  打开解压目录里的 <code>documents</code>，只复制里面的单个文件 <code>AmberReader.sh</code>，粘贴进 Kindle 原有的 <code>documents</code> 文件夹。
+                </p>
+                <p><strong>方式 B · 从 KUAL 菜单启动</strong><br>
+                  <em>适合习惯用 KUAL 打开插件的设备</em><br>
+                  打开解压目录里的 <code>extensions</code>，只复制里面的 <code>amber-reader</code> 子文件夹（里面只有 2 个小文件），粘贴进 Kindle 原有的 <code>extensions</code> 文件夹。
+                </p>
+              </div>
+            </div>
+
+            <div class="callout callout--danger">
+              <strong>防误删电子书重要提醒（特别是 macOS 用户）：</strong><br>
+              拷贝启动入口时，请<strong>点进去只复制里面的 <code>AmberReader.sh</code> 或 <code>extensions/amber-reader</code></strong>，千万不要把解压出来的顶层 <code>documents</code> 或 <code>extensions</code> 整个文件夹直接拖到 Kindle 根目录并点击「替换（Replace）」，以免清空 Kindle 原有的电子书或其他 KUAL 插件！
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 4: Verification & Self-Check -->
+        <article class="install-step" id="verify">
+          <div class="install-step__header">
+            <div class="step-badge step-badge--amber">4</div>
             <div>
-              <h3 class="step__title">断开数据线，点击「安泊阅读」开启</h3>
-              <p class="step__body">安全弹出并拔线后，等待几秒书库完成索引，直接点击带封面图标的「安泊阅读」或从 <strong>KUAL → 安泊阅读</strong> 启动。已有 <code>documents/</code> 中的本地书会自动扫描显示。</p>
+              <div class="install-step__kicker">第四步 · 拔线前核对自检</div>
+              <h3 class="install-step__title">对照目录图 + 30 秒核对清单，100% 确认有没有装对</h3>
             </div>
           </div>
-        </div>
 
-        <div>
-          <div class="tree-card">
-            <div class="tree-card__head">
-              <span>Kindle 最终目录结构</span>
-              <span>/mnt/us/</span>
+          <div class="install-step__body">
+            <div class="verify-grid">
+              <!-- Visual Folder Explorer Tree (Zero horizontal scroll, crisp on desktop & mobile) -->
+              <div class="explorer-card">
+                <div class="explorer-card__bar">
+                  <span class="explorer-card__title">
+                    <svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Kindle 根目录（装对后长这样）</span>
+                  </span>
+                  <span class="explorer-card__status">正确示范</span>
+                </div>
+                <div class="ftree" aria-label="Kindle 根目录正确文件结构">
+                  <div class="ftree__root">
+                    <svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Kindle 根目录</span>
+                    <span class="ftree__note">打开 Kindle 盘 / Internal Storage 第一层</span>
+                  </div>
+
+                  <ul class="ftree__branch">
+                    <li>
+                      <div class="ftree__row">
+                        <span class="ftree__name ftree__name--hi">amber-reader/</span>
+                        <span class="ftree__note">必需 · 与 documents 并列</span>
+                      </div>
+                      <ul class="ftree__branch ftree__branch--nested">
+                        <li class="ftree__row">
+                          <span class="ftree__name ftree__name--hi">start.sh</span>
+                          <span class="ftree__note">点开就能直接看到它，切勿套娃</span>
+                        </li>
+                        <li class="ftree__row">
+                          <span class="ftree__name ftree__name--hi">amber-reader-kindlehf</span>
+                          <span class="ftree__note">约 10 MB 主程序（或 kindlepw2 / 都有）</span>
+                        </li>
+                        <li class="ftree__row">
+                          <span class="ftree__name">native-input-*</span>
+                          <span class="ftree__note">原生输入法组件</span>
+                        </li>
+                        <li class="ftree__row">
+                          <span class="ftree__name">icon.png · assets/ · licenses/</span>
+                          <span class="ftree__note">图标、字体资源与许可</span>
+                        </li>
+                        <li class="ftree__row">
+                          <span class="ftree__name">books/ · fonts/</span>
+                          <span class="ftree__note">应用内书籍与字体目录</span>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li>
+                      <div class="ftree__row">
+                        <span class="ftree__name">documents/</span>
+                        <span class="ftree__note">Kindle 原有目录（保留你原来的书）</span>
+                      </div>
+                      <ul class="ftree__branch ftree__branch--nested">
+                        <li class="ftree__row">
+                          <span class="ftree__name ftree__name--hi">AmberReader.sh</span>
+                          <span class="ftree__note">方式 A 书库直启入口（约 5 KB）</span>
+                        </li>
+                        <li class="ftree__row">
+                          <span class="ftree__name ftree__name--muted">你原本的电子书…</span>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li>
+                      <div class="ftree__row">
+                        <span class="ftree__name">extensions/</span>
+                        <span class="ftree__note">KUAL 插件目录（保留原有插件）</span>
+                      </div>
+                      <ul class="ftree__branch ftree__branch--nested">
+                        <li>
+                          <div class="ftree__row">
+                            <span class="ftree__name ftree__name--hi">amber-reader/</span>
+                            <span class="ftree__note">方式 B KUAL 入口（仅 2 个小文件）</span>
+                          </div>
+                          <ul class="ftree__branch ftree__branch--nested">
+                            <li class="ftree__row"><span class="ftree__name">config.xml</span></li>
+                            <li class="ftree__row"><span class="ftree__name">menu.json</span></li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Interactive Self-Check Checklist + Optional Auto-Verifier -->
+              <div class="checklist-card">
+                <div class="checklist-card__head">
+                  <div class="checklist-card__title">拔线前 5 项核对自检</div>
+                  <div class="checklist-progress" id="checkProgress">0 / 5</div>
+                </div>
+                <div class="checklist-bar" aria-hidden="true">
+                  <div class="checklist-bar__fill" id="checkFill"></div>
+                </div>
+
+                <div class="checklist-items">
+                  <label class="check-row">
+                    <input type="checkbox" data-install-check>
+                    <span>在 <strong>Kindle 根目录</strong>看到了 <code>amber-reader</code> 文件夹，和 <code>documents</code> 在同一层</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" data-install-check>
+                    <span>点开 <code>amber-reader</code> 后，<strong>第一眼就能看到</strong> <code>start.sh</code> 和主程序（没有多套一层文件夹）</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" data-install-check>
+                    <span>至少装了一种启动入口：<code>documents</code> 里有 <code>AmberReader.sh</code>，<strong>或</strong> <code>extensions/amber-reader</code> 里有 <code>config.xml</code> + <code>menu.json</code></span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" data-install-check>
+                    <span><code>documents</code> 里原有的电子书还在，没有误把整个文件夹替换清空</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" data-install-check>
+                    <span>安装包与固件匹配（5.16.3+ 用 <code>kindlehf</code>，&lt;5.16.3 用 <code>kindlepw2</code>，不确定用 <code>universal</code>）</span>
+                  </label>
+                </div>
+
+                <div class="checklist-done" id="checkDone" role="status">
+                  ✓ 5 项核对全部通过！现在可以安全弹出并拔掉数据线，在 Kindle 上启动安泊阅读了。
+                </div>
+
+                <!-- Optional Browser Local Directory Verifier -->
+                <div class="auto-verify">
+                  <div class="auto-verify__top">
+                    <button type="button" class="btn btn--ghost btn--sm" id="autoVerifyBtn">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      一键自动检查文件夹结构
+                    </button>
+                  </div>
+                  <p class="auto-verify__hint">
+                    纯浏览器本地读取，<strong>绝不上传任何文件</strong>。Chrome / Edge 桌面端可直接选 <strong>USB 盘符的 Kindle 根目录</strong> 或先检验<strong>电脑上解压好的目录</strong>；12 代 MTP 机型（<code>Internal Storage</code>）因系统限制无法在浏览器选择，按上方 5 项清单肉眼核对即可。
+                  </p>
+                  <div class="auto-verify__report" id="autoVerifyReport" role="status"></div>
+                </div>
+              </div>
             </div>
-<pre>Kindle 根目录 (/mnt/us/)
-├── <span class="hi">amber-reader/</span>            <span class="muted"># 应用本体（必需）</span>
-│   ├── start.sh             <span class="muted"># 打开就能直接看到，勿套娃</span>
-│   ├── amber-reader-*       <span class="muted"># 主程序</span>
-│   ├── native-input-*       <span class="muted"># 原生输入法组件</span>
-│   ├── icon.png
-│   ├── assets/ &amp; licenses/
-│   └── books/ &amp; fonts/
-├── extensions/
-│   └── <span class="hi">amber-reader/</span>        <span class="muted"># KUAL 菜单入口（可选）</span>
-│       ├── config.xml
-│       └── menu.json
-└── documents/
-    └── <span class="hi">AmberReader.sh</span>       <span class="muted"># 书库快捷入口（可选）</span></pre>
+
+            <!-- 4 Common Pitfalls -->
+            <div>
+              <p style="font-weight:700;color:var(--ink);margin-bottom:10px;">小白最容易踩的 4 个装错坑（对照排雷）：</p>
+              <div class="mistakes-grid">
+                <div class="mistake-card">
+                  <div class="mistake-card__title">错坑 1：文件夹套娃（最常见！）</div>
+                  <div class="mistake-line mistake-line--bad"><span class="mistake-badge mistake-badge--bad">错误</span>Kindle 根目录 → amber-reader → <strong>amber-reader</strong> → start.sh<br><span class="mistake-badge mistake-badge--bad" style="margin-top:4px;">错误</span>Kindle 根目录 → <strong>amber-reader-kindlehf</strong> → amber-reader</div>
+                  <div class="mistake-line mistake-line--good"><span class="mistake-badge mistake-badge--good">正确</span>Kindle 根目录 → amber-reader → start.sh</div>
+                </div>
+                <div class="mistake-card">
+                  <div class="mistake-card__title">错坑 2：没解压完就直接拷进 Kindle</div>
+                  <div class="mistake-line mistake-line--bad"><span class="mistake-badge mistake-badge--bad">错误</span>把 <code>.tar.gz</code> 或只解压了一遍的 <code>.tar</code> 文件放进 Kindle</div>
+                  <div class="mistake-line mistake-line--good"><span class="mistake-badge mistake-badge--good">正确</span>彻底解压看到 3 个文件夹后再拷贝</div>
+                </div>
+                <div class="mistake-card">
+                  <div class="mistake-card__title">错坑 3：把主程序误放进 extensions 里</div>
+                  <div class="mistake-line mistake-line--bad"><span class="mistake-badge mistake-badge--bad">错误</span>把 10 MB 主程序放进 <code>extensions/amber-reader/</code>，根目录却没有 <code>amber-reader/</code></div>
+                  <div class="mistake-line mistake-line--good"><span class="mistake-badge mistake-badge--good">正确</span>主程序必须在 Kindle 根目录 <code>amber-reader/</code>；<code>extensions/amber-reader/</code> 里只放 2 个小配置文件</div>
+                </div>
+                <div class="mistake-card">
+                  <div class="mistake-card__title">错坑 4：硬浮点 / 软浮点包选反了</div>
+                  <div class="mistake-line mistake-line--bad"><span class="mistake-badge mistake-badge--bad">错误</span>5.16.3+ 装了 <code>kindlepw2</code>，或 5.16.3 以下装了 <code>kindlehf</code></div>
+                  <div class="mistake-line mistake-line--good"><span class="mistake-badge mistake-badge--good">正确</span>不确定时直接下载 <code>universal</code> 通用版覆盖 <code>amber-reader/</code></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 5: Launch & Confirm Success -->
+        <article class="install-step">
+          <div class="install-step__header">
+            <div class="step-badge step-badge--ok">5</div>
+            <div>
+              <div class="install-step__kicker">第五步 · 拔线开机验证</div>
+              <h3 class="install-step__title">断开数据线启动——看到这个画面就彻底成功了！</h3>
+            </div>
           </div>
 
-          <div class="warn-box">
-            <strong>macOS 拷贝提醒：</strong>请勿把顶层 <code>documents</code> 或 <code>extensions</code> 文件夹直接拖入并点击「替换（Replace）」，以免覆盖 Kindle 原有电子书或其他 KUAL 插件；请仅拷贝其中的子文件或选择「合并」。
+          <div class="install-step__body">
+            <p>
+              在电脑上安全弹出 Kindle 并拔掉数据线（12 代 MTP 机型等传输进度走完直接拔线即可），然后按你装好的入口启动：
+            </p>
+            <p>
+              <strong>书库直启</strong>：等待 5–15 秒让 Kindle 书库自动刷新，书库中会出现一本带黑色菱形封面、名字叫 <strong>「安泊阅读」</strong> 的项目，点击即可启动。（若没出现，检查书库顶部筛选是否为「全部」，或重启一次 Kindle）。<br>
+              <strong>KUAL 启动</strong>：打开 KUAL 菜单 → 点击 <strong>「安泊阅读」</strong> → 点击 <strong>「安泊阅读」</strong>。
+            </p>
+
+            <div class="callout callout--ok">
+              <strong>✓ 怎么确认已经 100% 安装成功？</strong><br>
+              点击后等待 1–3 秒，屏幕刷新并进入安泊阅读的<strong>「首页」</strong>——底部出现 <strong>首页 / 书架 / 发现 / 书源 / 设置</strong> 五个标签栏，并自动扫描出 <code>documents</code> 里的无 DRM 电子书，就代表大功告成！
+            </div>
+
+            <div>
+              <p style="font-weight:700;color:var(--ink);margin-bottom:10px;">如果点开没反应或闪退？30 秒看懂原因（重连电脑看 <code>amber-reader/amber.log</code>）：</p>
+              <div class="diag-grid">
+                <div class="diag-card">
+                  <div class="diag-card__title">情况 A：根本没有生成 <code>amber.log</code></div>
+                  <p class="diag-card__text">说明启动入口没找到主程序，或系统未启用脚本支持。请检查：① <code>amber-reader</code> 有没有套娃；② 如果书库点开直接变成读一页代码文字，说明还没装 Universal Hotfix（SH Integration）或 KPM，请改用 KUAL 启动。</p>
+                </div>
+                <div class="diag-card">
+                  <div class="diag-card__title">情况 B：日志提示 <code>Missing ... kindlehf / kindlepw2</code></div>
+                  <p class="diag-card__text">用记事本打开 <code>amber.log</code> 看到这句，说明安装包架构选反了！重新下载 <strong><code>universal</code> 通用版</strong> 解压并覆盖 <code>amber-reader</code> 文件夹即可立刻解决。</p>
+                </div>
+                <div class="diag-card">
+                  <div class="diag-card__title">情况 C：日志里有其他报错信息</div>
+                  <p class="diag-card__text">把 <code>amber-reader/amber.log</code> 里的报错内容，连同你的 Kindle 机型和固件版本号提交到 <a href="https://github.com/sontallive/amber-reader/issues/new/choose" target="_blank" rel="noopener" style="color:var(--amber-deep);font-weight:600;text-decoration:underline;">GitHub Issues</a>，我们会尽快定位修复。</p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </article>
+
       </div>
 
+      <!-- Common Directory Quick Table (Zero /mnt/us) -->
       <div class="dir-table-wrap">
         <table class="dir-table">
           <thead>
             <tr>
-              <th>常用目录（相对 Kindle 根目录）</th>
+              <th>常用目录（从 Kindle 根目录开始）</th>
               <th>用途说明</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>documents/</code> 或 <code>amber-reader/books/</code></td>
-              <td>放置本地 <code>.txt</code> / <code>.epub</code> / <code>.mobi</code> / <code>.azw3</code> / <code>.azw</code> 电子书，进入书架点「刷新」即可扫描</td>
+              <td>放置本地 <code>.txt</code> / <code>.epub</code> / <code>.mobi</code> / <code>.azw3</code> / <code>.azw</code> 电子书，进入书架点「刷新」即可扫描（也支持手机网页管理端无线传书）</td>
             </tr>
             <tr>
               <td><code>fonts/</code> 或 <code>amber-reader/fonts/</code></td>
@@ -1438,10 +724,49 @@
             </tr>
             <tr>
               <td><code>amber-reader/amber.log</code></td>
-              <td>应用运行与启动器日志，提交兼容性或异常 Issue 时建议附上</td>
+              <td>应用运行与启动器日志，遇到闪退或兼容性问题提交 Issue 时建议附上</td>
             </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Latest Updates Teaser (Links to Unified Changelog Page) ===== -->
+  <section class="section" id="updates">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">版本迭代</div>
+        <h2 class="section__title">持续打磨，每一个版本清晰可查。</h2>
+        <p class="section__desc">在统一的更新日志页面查看全部版本的迭代明细、分类筛选与历史安装包；已安装用户直接在 Kindle 里即可一键在线更新。</p>
+      </div>
+
+      <div class="changelog-teaser">
+        <div class="changelog-teaser__top">
+          <div class="changelog-teaser__meta">
+            <span class="version-badge" id="teaserTag">v0.1.4</span>
+            <h3 class="changelog-teaser__headline" id="teaserHeadline">统一顶部状态栏、9 档段落间距滑杆与局域网防火墙修复</h3>
+          </div>
+          <span class="changelog-teaser__date" id="teaserDate">2027-01-01 · build 5</span>
+        </div>
+
+        <ul class="teaser-list" id="teaserList">
+          <li><span class="change-tag change-tag--feat">新功能</span><span><strong>阅读菜单与全屏二级页面统一显示顶部状态栏</strong></span></li>
+          <li><span class="change-tag change-tag--feat">新功能</span><span><strong>段落间距升级为多档连续滑杆调节</strong></span></li>
+          <li><span class="change-tag change-tag--fix">问题修复</span><span><strong>修复局域网「网页管理」在网卡别名环境被防火墙拦截</strong></span></li>
+          <li><span class="change-tag change-tag--improve">体验优化</span><span><strong>EPUB 兼容性与图片排版优化</strong></span></li>
+        </ul>
+
+        <div class="changelog-teaser__footer">
+          <div class="version-pills" id="teaserVersionPills" aria-label="快速跳转历史版本">
+            <a class="version-pill version-pill--latest" href="changelog.html#v0.1.4">v0.1.4 最新</a>
+            <a class="version-pill" href="changelog.html#v0.1.3">v0.1.3</a>
+            <a class="version-pill" href="changelog.html#v0.1.2">v0.1.2</a>
+            <a class="version-pill" href="changelog.html#v0.1.1">v0.1.1</a>
+            <a class="version-pill" href="changelog.html#v0.1.0">v0.1.0</a>
+          </div>
+          <a class="btn btn--primary" href="changelog.html" id="teaserReleaseCount">查看完整更新日志（共 5 个版本）→</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1458,14 +783,16 @@
         <details class="faq-item" open>
           <summary>后续发布新版本时，如何升级？需要重新插电脑吗？</summary>
           <div class="faq-item__body">
-            不需要。联网后打开 <strong>「设置 → 关于安泊阅读」</strong> 即可检查更新，仅在你确认点击「下载并更新」后拉取匹配本机架构的单份更新包（约 10 MB）。更新采用 Ed25519 签名与 SHA-256 校验，通过独立 A/B 更新槽生效，若试启动失败会自动回退至上一可用版本，不丢失书籍、书源与阅读进度。
+            <p>不需要。联网后在 Kindle 上打开 <strong>「设置 → 关于安泊阅读」</strong> 即可检查更新，仅在你确认点击「下载并更新」后拉取匹配本机架构的单份更新包（约 9.6 MB）。更新采用 Ed25519 签名与 SHA-256 校验，通过独立 A/B 更新槽生效，若试启动失败会自动回退至上一可用版本，不丢失书籍、书源与阅读进度。</p>
+            <p>你可以在 <a href="changelog.html">统一更新日志页面</a> 随时浏览各版本新增功能与修复内容。</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>书库里看不到「安泊阅读」，或点击后没有反应怎么办？</summary>
+          <summary>书库里看不到「安泊阅读」，或点击后直接打开成一段英文代码怎么办？</summary>
           <div class="faq-item__body">
-            请先确认设备已安装并启用 <strong>SH Integration</strong>（随 Universal Hotfix 提供）或 <strong>KPM</strong>，且 <code>AmberReader.sh</code> 已放入 <code>/mnt/us/documents/</code>；若无书库脚本支持，请使用 <strong>KUAL → 安泊阅读</strong> 启动。若点击后闪退，请核对 <code>/mnt/us/amber-reader/start.sh</code> 是否直接存在于该层（避免解压套娃成 <code>amber-reader/amber-reader/</code>），并查看 <code>amber-reader/amber.log</code>。
+            <p>请确认设备已安装并启用 <strong>SH Integration</strong>（随 Universal Hotfix 提供）或 <strong>KPM</strong>，且 <code>AmberReader.sh</code> 已放进 Kindle 根目录的 <code>documents</code> 文件夹中。拔线后等待约 10 秒让书库刷新（若仍未出现，检查书库筛选是否勾选了「全部」，或重启一次 Kindle）。</p>
+            <p>如果点击后打开成一页代码文字，说明当前未启用书库脚本支持，请先安装 Universal Hotfix，或直接使用 <strong>KUAL → 安泊阅读</strong> 启动。</p>
           </div>
         </details>
 
@@ -1479,21 +806,27 @@
         <details class="faq-item">
           <summary>运行中遇到卡屏或异常退出，系统桌面没有恢复怎么办？</summary>
           <div class="faq-item__body">
-            若有 SSH 环境，直接执行 <code>sh /mnt/us/amber-reader/start.sh --recover</code> 即可安全恢复 Kindle 原生桌面；若无 SSH，长按电源键强制重启 Kindle，重启后启动器会自动清理失效锁文件。
+            <p><strong>常规恢复方法</strong>：长按 Kindle 电源键约 20–40 秒强制重启 Kindle，重启后系统会恢复正常，启动器也会自动清理失效锁文件；如果能打开 KUAL，也可以直接点击 <strong>「KUAL → 安泊阅读 → 安泊阅读 恢复桌面」</strong>。</p>
+            <details class="faq-advanced">
+              <summary>进阶：如果你开启了 SSH 终端</summary>
+              <div class="faq-advanced__content">
+                在 SSH 中执行 <code>sh /mnt/us/amber-reader/start.sh --recover</code> 即可在不重启设备的情况下安全恢复 Kindle 原生桌面。
+              </div>
+            </details>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>如何彻底卸载？会删除我的电子书或字体吗？</summary>
           <div class="faq-item__body">
-            正常退出安泊阅读后连接电脑，删除 <code>/mnt/us/amber-reader/</code>，以及按需安装的 <code>/mnt/us/extensions/amber-reader/</code> 与 <code>/mnt/us/documents/AmberReader.sh</code>（含同名 <code>.sdr</code>）即可。不会触碰 Kindle 共享目录 <code>documents/</code> 中的电子书、<code>fonts/</code> 字体、<code>backgrounds/</code> 背景或 <code>screenshots/</code> 截屏。
+            正常退出安泊阅读后连接电脑，打开 <strong>Kindle 根目录</strong>，删除 <code>amber-reader</code> 文件夹，以及按需安装的 <code>extensions/amber-reader</code> 文件夹与 <code>documents/AmberReader.sh</code>（含同名 <code>.sdr</code> 文件夹）即可。不会触碰 <code>documents/</code> 中你原有的电子书、<code>fonts/</code> 字体、<code>backgrounds/</code> 背景或 <code>screenshots/</code> 截屏。
           </div>
         </details>
 
         <details class="faq-item">
           <summary>遇到机型兼容或使用问题，去哪里反馈？</summary>
           <div class="faq-item__body">
-            欢迎前往 <a href="https://github.com/sontallive/amber-reader/issues/new/choose" target="_blank" rel="noopener">GitHub Issues</a> 提交反馈，附上你的 Kindle 机型、系统固件版本、安泊阅读版本号以及 <code>/mnt/us/amber-reader/amber.log</code> 对应日志，便于快速定位修复。
+            欢迎前往 <a href="https://github.com/sontallive/amber-reader/issues/new/choose" target="_blank" rel="noopener">GitHub Issues</a> 提交反馈，附上你的 Kindle 机型、系统固件版本、安泊阅读版本号以及 Kindle 根目录 <code>amber-reader/amber.log</code> 中对应时间段的日志，便于快速定位修复。
           </div>
         </details>
       </div>
@@ -1518,14 +851,16 @@
           </svg>
         </span>
         <span>
-          <span class="brand__name" style="display:block;">安泊阅读 · Amber Reader</span>
-          <span class="brand__en" style="display:block;">心安一隅 · 静静读书 · 独唱团</span>
+          <span class="brand__name">安泊阅读 · Amber Reader</span>
+          <span class="brand__en">心安一隅 · 静静读书 · 独唱团</span>
         </span>
       </div>
 
       <div class="footer__links">
+        <a href="#install">安装教程</a>
+        <a href="changelog.html">更新日志</a>
         <a href="https://github.com/sontallive/amber-reader" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="https://github.com/sontallive/amber-reader/releases" target="_blank" rel="noopener">历史版本</a>
+        <a href="https://github.com/sontallive/amber-reader/releases" target="_blank" rel="noopener">GitHub Releases</a>
         <a href="https://github.com/sontallive/amber-reader/issues" target="_blank" rel="noopener">问题反馈</a>
         <a href="https://github.com/sontallive/amber-reader/tree/main/licenses" target="_blank" rel="noopener">第三方开源许可</a>
       </div>
@@ -1541,7 +876,7 @@
 <!-- ===== Lightbox Modal ===== -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清实机大图预览">
   <div class="lightbox__inner">
-    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <img class="lightbox__img" id="lightboxImg" src="assets/promo/01-brand-hero.png" alt="安泊阅读高清实机预览">
     <div class="lightbox__bar">
       <span id="lightboxCaption"></span>
       <div class="lightbox__btns">
@@ -1553,111 +888,7 @@
   </div>
 </div>
 
-<script>
-(function () {
-  const SLIDES = [
-    { src: "assets/promo/01-brand-hero.png", title: "01 / 06 · 安泊阅读首页与沉浸正文实机画面" },
-    { src: "assets/promo/02-reading-highlights.png", title: "02 / 06 · 五种纸面画线笔触与自定义排版" },
-    { src: "assets/promo/03-manga-fullscreen.png", title: "03 / 06 · 纯图全屏高清漫画阅览" },
-    { src: "assets/promo/04-sources-plugins.png", title: "04 / 06 · 兼容 Legado 书源、Z-Library 与 OPDS 插件" },
-    { src: "assets/promo/05-stats-control.png", title: "05 / 06 · 阅读统计与 Kindle 原生硬件直控" },
-    { src: "assets/promo/06-screensaver-quotes.png", title: "06 / 06 · 划线引文待机屏保（五款 16 阶高定版式）" }
-  ];
-
-  let current = 0;
-  const stageImg = document.getElementById("stageImg");
-  const stageViewport = document.getElementById("stageViewport");
-  const tabs = Array.from(document.querySelectorAll(".showcase__tab"));
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCaption = document.getElementById("lightboxCaption");
-
-  function selectSlide(idx) {
-    current = (idx + SLIDES.length) % SLIDES.length;
-    const item = SLIDES[current];
-    stageImg.src = item.src;
-    stageImg.alt = item.title;
-    tabs.forEach((btn, i) => btn.setAttribute("aria-selected", String(i === current)));
-    if (lightbox.classList.contains("is-open")) {
-      lightboxImg.src = item.src;
-      lightboxImg.alt = item.title;
-      lightboxCaption.textContent = item.title;
-    }
-  }
-
-  tabs.forEach((btn) => {
-    btn.addEventListener("click", () => selectSlide(Number(btn.dataset.idx)));
-  });
-
-  function openLightbox() {
-    const item = SLIDES[current];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.title;
-    lightboxCaption.textContent = item.title;
-    lightbox.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    document.body.style.overflow = "";
-  }
-
-  stageViewport.addEventListener("click", openLightbox);
-  stageViewport.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      openLightbox();
-    }
-  });
-  document.getElementById("lbPrev").addEventListener("click", () => selectSlide(current - 1));
-  document.getElementById("lbNext").addEventListener("click", () => selectSlide(current + 1));
-  document.getElementById("lbClose").addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (!lightbox.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") selectSlide(current - 1);
-    if (e.key === "ArrowRight") selectSlide(current + 1);
-  });
-
-  // Live fetch latest GitHub release tag & exact package sizes (gracefully falls back if offline)
-  fetch("https://api.github.com/repos/sontallive/amber-reader/releases/latest", {
-    headers: { Accept: "application/vnd.github+json" }
-  })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (!data || !data.tag_name) return;
-      document.querySelectorAll("[data-release-tag]").forEach((el) => {
-        el.textContent = data.tag_name;
-      });
-      if (data.html_url) {
-        const link = document.getElementById("releaseNotesLink");
-        if (link) link.href = data.html_url;
-      }
-      if (data.published_at) {
-        const d = new Date(data.published_at);
-        if (!Number.isNaN(d.getTime())) {
-          const y = d.getFullYear();
-          const m = String(d.getMonth() + 1).padStart(2, "0");
-          const day = String(d.getDate()).padStart(2, "0");
-          const el = document.getElementById("releaseDate");
-          if (el) el.textContent = `发布日期：${y}-${m}-${day} · GitHub 官方发布包`;
-        }
-      }
-      if (Array.isArray(data.assets)) {
-        data.assets.forEach((asset) => {
-          const el = document.querySelector(`[data-size="${asset.name}"]`);
-          if (el && typeof asset.size === "number") {
-            el.textContent = `${(asset.size / (1024 * 1024)).toFixed(1)} MB`;
-          }
-        });
-      }
-    })
-    .catch(() => {});
-})();
-</script>
+<script src="assets/releases-data.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

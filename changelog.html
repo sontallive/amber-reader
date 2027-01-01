@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更新日志 — 安泊阅读（Amber Reader）</title>
+<meta name="description" content="安泊阅读（Amber Reader）完整版本更新日志：查看每个版本的新功能、排版优化、兼容性修复、安装包下载与 SHA-256 校验值。">
+<meta property="og:title" content="更新日志 — 安泊阅读（Amber Reader）">
+<meta property="og:description" content="统一查看安泊阅读历次版本迭代、功能新增、体验优化与问题修复记录。">
+<meta property="og:image" content="https://sontallive.github.io/amber-reader/assets/promo/01-brand-hero.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/changelog.css">
+</head>
+<body>
+
+<!-- ===== Sticky Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg width="24" height="24" viewBox="0 0 112 112" aria-hidden="true">
+          <path d="M56 12 L68 27 L56 42 L44 27 Z" fill="#FFFFFF"/>
+          <path d="M56 20 L61.5 27 L56 34 L50.5 27 Z" fill="#171614"/>
+          <path d="M56 49 C45 43, 27 42, 16 46 L16 74 C27 70, 45 71, 56 78 C67 71, 85 70, 96 74 L96 46 C85 42, 67 43, 56 49 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="56" y1="49" x2="56" y2="78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="28" y1="88" x2="84" y2="88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          <line x1="40" y1="97" x2="72" y2="97" stroke="#A69F95" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand__name">安泊阅读</span>
+        <span class="brand__en">Amber Reader</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="主导航">
+      <a href="index.html#showcase">实机界面</a>
+      <a href="index.html#features">产品特点</a>
+      <a href="index.html#download">立即下载</a>
+      <a href="index.html#install">安装教程</a>
+      <a href="changelog.html" aria-current="page">更新日志</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm btn--hide-mobile" href="https://github.com/sontallive/amber-reader/releases" target="_blank" rel="noopener">
+        GitHub Releases ↗
+      </a>
+      <a class="btn btn--primary btn--sm" href="index.html#download">下载最新版</a>
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navMobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__mobile" id="navMobile">
+    <nav class="nav__mobile-links" aria-label="移动端导航">
+      <a href="index.html">返回官网首页</a>
+      <a href="index.html#download">立即下载</a>
+      <a href="index.html#install">小白安装教程</a>
+      <a href="changelog.html" aria-current="page">更新日志</a>
+      <a href="index.html#faq">常见问题</a>
+      <a href="https://github.com/sontallive/amber-reader/issues" target="_blank" rel="noopener">问题反馈 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Changelog Hero ===== -->
+  <section class="cl-hero">
+    <div class="container">
+      <div class="cl-breadcrumb">
+        <a href="index.html">← 返回安泊阅读首页</a>
+        <span>/</span>
+        <span>更新日志</span>
+      </div>
+
+      <div class="cl-hero__top">
+        <div>
+          <div class="eyebrow">Changelog · 版本迭代记录</div>
+          <h1 class="cl-hero__title">安泊阅读 · 更新日志</h1>
+          <p class="cl-hero__lead">
+            按时间线完整收录安泊阅读每个公开发布版本的新功能、体验优化与问题修复，并附带各版本安装包直链与 SHA-256 校验值。
+          </p>
+        </div>
+
+        <div class="cl-stats" aria-label="版本概览">
+          <div class="cl-stat">
+            <span class="cl-stat__label">当前最新</span>
+            <span class="cl-stat__value" id="statLatest">v0.1.4</span>
+          </div>
+          <div class="cl-stat">
+            <span class="cl-stat__label">累计发布</span>
+            <span class="cl-stat__value" id="statCount">5 个版本</span>
+          </div>
+          <div class="cl-stat">
+            <span class="cl-stat__label">最近更新</span>
+            <span class="cl-stat__value" id="statUpdated">2027-01-01</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ota-banner">
+        <div>
+          <strong>已安装旧版本（v0.1.0 及以上）无需重新插电脑：</strong>
+          连接 Wi-Fi 后，直接在 Kindle 上进入 <strong>「设置 → 关于安泊阅读」</strong> 即可一键检测并在线升级，保留全部书籍、书源、划线与阅读进度。
+        </div>
+        <span class="sync-status" id="syncStatus">
+          <span class="sync-status__dot"></span>
+          <span>内置完整版本记录</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sticky Filter & Version Jump Bar ===== -->
+  <section class="cl-toolbar" aria-label="筛选与版本跳转">
+    <div class="container cl-toolbar__inner">
+      <div class="cl-toolbar__row">
+        <div class="cl-filters" role="group" aria-label="按更新类型筛选">
+          <button type="button" class="filter-pill" data-filter-type="all" aria-pressed="true">全部更新</button>
+          <button type="button" class="filter-pill" data-filter-type="feat" aria-pressed="false">新功能</button>
+          <button type="button" class="filter-pill" data-filter-type="improve" aria-pressed="false">体验优化</button>
+          <button type="button" class="filter-pill" data-filter-type="fix" aria-pressed="false">问题修复</button>
+        </div>
+
+        <label class="cl-search">
+          <svg class="cl-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="changelogSearch" class="cl-search__input" placeholder="搜索 EPUB、状态栏、截屏、背景…" aria-label="搜索更新日志">
+        </label>
+      </div>
+
+      <div class="cl-jump" aria-label="快速定位版本">
+        <span class="cl-jump__label">快速跳转：</span>
+        <div class="cl-jump" id="versionJumpList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Release Timeline ===== -->
+  <section class="cl-main">
+    <div class="container">
+      <div class="cl-result-note" id="resultNote">共展示 5 个正式发布版本，按发布时间由新到旧排列。</div>
+      <div class="timeline" id="changelogTimeline"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="brand">
+        <span class="brand__mark">
+          <svg width="24" height="24" viewBox="0 0 112 112" aria-hidden="true">
+            <path d="M56 12 L68 27 L56 42 L44 27 Z" fill="#FFFFFF"/>
+            <path d="M56 20 L61.5 27 L56 34 L50.5 27 Z" fill="#171614"/>
+            <path d="M56 49 C45 43, 27 42, 16 46 L16 74 C27 70, 45 71, 56 78 C67 71, 85 70, 96 74 L96 46 C85 42, 67 43, 56 49 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="56" y1="49" x2="56" y2="78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="28" y1="88" x2="84" y2="88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="40" y1="97" x2="72" y2="97" stroke="#A69F95" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name">安泊阅读 · Amber Reader</span>
+          <span class="brand__en">心安一隅 · 静静读书 · 独唱团</span>
+        </span>
+      </div>
+
+      <div class="footer__links">
+        <a href="index.html">官网首页</a>
+        <a href="index.html#install">小白安装教程</a>
+        <a href="https://github.com/sontallive/amber-reader" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/sontallive/amber-reader/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="https://github.com/sontallive/amber-reader/issues" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p><strong>独立声明：</strong>安泊阅读（Amber Reader）由独唱团独立开发，与 Amazon、Kindle 及 Legado 官方无关，相关名称及商标归各自权利人所有。</p>
+      <p><strong>内容免责与发布说明：</strong>本软件仅提供本地文档排版与开放规则解析能力，不提供、不内置亦不存储任何书籍或书源内容；软件采用闭源方式免费分发，第三方开源组件许可详见仓库 <code>licenses/</code> 目录。</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/releases-data.js"></script>
+<script src="assets/changelog.js"></script>
+</body>
+</html>
