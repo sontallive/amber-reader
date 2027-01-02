@@ -35,11 +35,120 @@
   }
 
   /**
-   * Built-in snapshot of all published releases (v0.1.0 – v0.1.4).
+   * Built-in snapshot of all published releases (v0.1.0 – v0.1.6).
    * Renders immediately even offline or when GitHub API is rate-limited;
    * live API sync merges any newer releases published afterward.
    */
   const BUILTIN_RELEASES = [
+    {
+      tag: "v0.1.6",
+      build: "build 7",
+      date: "2027-01-02",
+      publishedAt: "2027-01-01T17:26:04Z",
+      isInitial: false,
+      headline: "书籍「已读完」燕尾书签标记、终页完结卡片与书架四态筛选",
+      summary: "支持从 v0.1.0 – v0.1.5 机内一键在线更新，新增封面右上角「已读完」书签标识、区分本地与在线追更的终页完结体验，以及书架四态筛选与「已读完沉底」排序。",
+      otaNote: "已安装 v0.1.0 – v0.1.5 的用户，连接 Wi-Fi 后进入「设置 → 关于安泊阅读」即可一键在线更新（仅下载约 9.2 MB）。",
+      htmlUrl: RELEASE_BASE + "/tag/v0.1.6",
+      assets: makeStandardAssets("v0.1.6", {
+        kindlehf: 9979992,
+        universal: 19584637,
+        kindlepw2: 9964121
+      }),
+      sha256: [
+        "bfe121d72201537f4ed59ad3ea4eabb5e91e78c987c16f1a4133771f9a82216a  amber-reader-kindlehf.tar.gz",
+        "e46a81830a446126abb653245eb26a8c05f537cdf5a0d1fe2d955dfcbe92a935  amber-reader-kindlepw2.tar.gz",
+        "569bab7b720d75cb88a01ccae0b1559c6e4b43724ca931ab1a5d20ab23caab26  amber-reader-universal.tar.gz",
+        "8720011e1a9f611db60ea338f3f0d542531a10e3c6e513f7279d4a0f7fa15b5f  amber-update-kindlehf.zip",
+        "7cdaed9268916f65fe11e8baa0a24049e2b1552a06b2a56d577331ce980e470c  amber-update-kindlepw2.zip",
+        "2b91591e2463e337f2b061cf5984ebdb974531c30bd5ef7deace56b3826d3e0c  update.json"
+      ].join("\n"),
+      changes: [
+        {
+          type: "feat",
+          title: "书籍「已读完」视觉标记与全页面联动",
+          details: [
+            "已读完书籍在书架与首页封面右上角展示纯黑燕尾书签（带白色防吞没护边与 ✓ 图标，深浅封面与无封面书均清晰不遮挡），封面副标题自动切换为「已读完」。",
+            "书架详情列表与「阅读统计」书籍记录行展示「✓ 已读完」胶囊及完读日期；首页顶部阅读卡片满格显示 100% 进度并切换为「重温」；「阅读统计」同步汇总已读完本数。"
+          ]
+        },
+        {
+          type: "feat",
+          title: "终页自动完结体验与在线追更智能区分",
+          details: [
+            "本地书（及离线 / 已关追更在线书）在最后一章末页再翻一页时，自动标记为已读完并弹出柔墨「本书已读完」卡片，汇总累计阅读时长、翻页数与章节/笔记统计，支持撤销标记、返回书架、从头重读或留在末页。",
+            "在线追更书末页再翻页仍先检查新章；暂无新章时可选择「标记已读完（关闭追更）」或「继续追更」，后续追出新章会自动解除旧的完读标记。",
+            "重新打开已读完书籍查阅正文或划线笔记不会误清完读标记，仅在主动取消、从头重读或在线新章到达时变更。"
+          ]
+        },
+        {
+          type: "feat",
+          title: "多入口手动标记与书架四态筛选排序",
+          details: [
+            "支持在书架单书菜单「••• → 书籍管理」直接标记或取消（无需打开书），也支持在阅读菜单「进度」面板右上角一键切换，方便正文读完但后附长附录的书籍。",
+            "「书架布局与筛选」升级为「全部 / 在读 / 已读完 / 更新」四段筛选，并新增「已读完沉底」开关（开启后在读书籍优先靠前展示）。",
+            "完读记录独立保存至 finished.json，无损兼容既有阅读进度、设置与同步格式。"
+          ]
+        }
+      ]
+    },
+    {
+      tag: "v0.1.5",
+      build: "build 6",
+      date: "2027-01-01",
+      publishedAt: "2027-01-01T13:05:39Z",
+      isInitial: false,
+      headline: "EPUB / KF8 原生精排全面升级（脚注预览、注音、环绕、表格与 WOFF2）",
+      summary: "支持从 v0.1.0 – v0.1.4 机内一键在线更新，新增书内脚注半屏预览卡片、Ruby 行间注音、卡片/气泡/跨页表格、图文环绕、首字下沉与 WOFF/WOFF2 内嵌字体，并进一步缩减安装包体积。",
+      otaNote: "已安装 v0.1.0 – v0.1.4 的用户，连接 Wi-Fi 后进入「设置 → 关于安泊阅读」即可一键在线更新（仅下载约 9.2 MB）。",
+      htmlUrl: RELEASE_BASE + "/tag/v0.1.5",
+      assets: makeStandardAssets("v0.1.5", {
+        kindlehf: 9933919,
+        universal: 19496815,
+        kindlepw2: 9923144
+      }),
+      sha256: [
+        "908e5fd57d1f4e8c83d453d686c52b2a4a3c51a7752554aa36cdf64758c1851f  amber-reader-kindlehf.tar.gz",
+        "5c9106f9851a3f9462f4478831bf03d258d99722d47c6577ffb6c467aceed856  amber-reader-kindlepw2.tar.gz",
+        "3937541524041a119a14a981a1d8954be40c0cfe1444c710373c7e3d560a8b31  amber-reader-universal.tar.gz",
+        "d7470af6747f86d99284e87091f0e12d93ce76114107e86f2ade0fd8504c4eb9  amber-update-kindlehf.zip",
+        "9f0a19ace1ec32da5eaa2074509054faa660c18837832d091c4402d71725b4dd  amber-update-kindlepw2.zip",
+        "218d58c088ed764b72fe533a6f7789eaa8bef23f5b3fc1dea6fcdc3f51fd7808  update.json"
+      ].join("\n"),
+      changes: [
+        {
+          type: "feat",
+          title: "书内超链接跳转与脚注半屏预览卡片",
+          details: [
+            "支持点击正文脚注/注释上标直接弹出底部半屏预览卡片（长注支持分页与跳转原文）；点击目录或跨章内链自动跳转并在右上角提供「返回位置」一键回跳；兼容 KF8 内部位置链接。"
+          ]
+        },
+        {
+          type: "feat",
+          title: "Ruby 行间注音、着重号、图文环绕与首字下沉",
+          details: [
+            "支持 <ruby> / <rt> 字顶注音（自动预留行顶空间防重叠）、中文着重号（text-emphasis）、字距（letter-spacing）、样式分割线与双细线框。",
+            "支持块级插图与侧栏左右浮动图文环绕（float / clear）以及 2–3 行章首大字下沉（::first-letter / .dropcap）。"
+          ]
+        },
+        {
+          type: "feat",
+          title: "水墨卡片盒模型、聊天气泡、复杂跨页表格与 WOFF2 内嵌字体",
+          details: [
+            "支持 16 阶水墨底色与实线/点线边框、自适应聊天气泡、胶囊标签、字符级行内小图标、flex 横向多列、合并单元格表格网格及超长单元格跨页切分。",
+            "单书支持最多 32 款内嵌字体并新增 WOFF / WOFF2 网页字体解包，增强 CSS3 选择器与伪元素兼容。"
+          ]
+        },
+        {
+          type: "fix",
+          title: "单章多图去重兼容修复与安装包瘦身",
+          details: [
+            "修复古籍评注本单章复用数百个行内批注小图触发插图上限导致无法打开的问题，按独立图片资源去重计费并保护正文大图清晰度。",
+            "发布产物开启符号表裁剪，在大幅增强排版能力的同时整体安装包体积较 v0.1.4 更轻巧。"
+          ]
+        }
+      ]
+    },
     {
       tag: "v0.1.4",
       build: "build 5",

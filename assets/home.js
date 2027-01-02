@@ -100,9 +100,9 @@
 
   /* ===== 2. 3-Second Package Picker ===== */
   const PICKER_INFO = {
-    kindlehf: "推荐 <strong>kindlehf 硬浮点版</strong>（约 9.9 MB，固件 ≥ 5.16.3）。",
-    universal: "推荐 <strong>universal 通用版</strong>（约 19.4 MB，自动识别固件，不会选错）。",
-    kindlepw2: "推荐 <strong>kindlepw2 软浮点版</strong>（约 9.9 MB，固件 < 5.16.3）。"
+    kindlehf: "推荐 <strong>kindlehf 硬浮点版</strong>（约 9.5 MB，固件 ≥ 5.16.3）。",
+    universal: "推荐 <strong>universal 通用版</strong>（约 18.7 MB，自动识别固件，不会选错）。",
+    kindlepw2: "推荐 <strong>kindlepw2 软浮点版</strong>（约 9.5 MB，固件 < 5.16.3）。"
   };
 
   const pickerBtns = Array.from(document.querySelectorAll("[data-pick-fw]"));
@@ -440,6 +440,9 @@
       '<div class="' + cls + '">' + escapeHtml(summaryText) + "</div>" +
       '<ul class="verify-list">' + listHtml + "</ul>";
     verifyReport.classList.add("is-visible");
+    if (window.AmberTrack && typeof window.AmberTrack.verifyResult === "function") {
+      window.AmberTrack.verifyResult(level);
+    }
   }
 
   if (verifyBtn) {

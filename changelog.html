@@ -12,6 +12,13 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/changelog.css">
+<script>
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "102k2roomxt");
+</script>
 </head>
 <body>
 
@@ -89,15 +96,15 @@
         <div class="cl-stats" aria-label="版本概览">
           <div class="cl-stat">
             <span class="cl-stat__label">当前最新</span>
-            <span class="cl-stat__value" id="statLatest">v0.1.4</span>
+            <span class="cl-stat__value" id="statLatest">v0.1.6</span>
           </div>
           <div class="cl-stat">
             <span class="cl-stat__label">累计发布</span>
-            <span class="cl-stat__value" id="statCount">5 个版本</span>
+            <span class="cl-stat__value" id="statCount">7 个版本</span>
           </div>
           <div class="cl-stat">
             <span class="cl-stat__label">最近更新</span>
-            <span class="cl-stat__value" id="statUpdated">2027-01-01</span>
+            <span class="cl-stat__value" id="statUpdated">2027-01-02</span>
           </div>
         </div>
       </div>
@@ -142,7 +149,7 @@
   <!-- ===== Release Timeline ===== -->
   <section class="cl-main">
     <div class="container">
-      <div class="cl-result-note" id="resultNote">共展示 5 个正式发布版本，按发布时间由新到旧排列。</div>
+      <div class="cl-result-note" id="resultNote">共展示 7 个正式发布版本，按发布时间由新到旧排列。</div>
       <div class="timeline" id="changelogTimeline"></div>
     </div>
   </section>
@@ -186,6 +193,7 @@
 </footer>
 
 <script src="assets/releases-data.js"></script>
+<script src="assets/analytics.js"></script>
 <script src="assets/changelog.js"></script>
 </body>
 </html>
